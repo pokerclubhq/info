@@ -179,6 +179,8 @@ Those four are the real conditions on the built-in Payouts, Blinds and antes, Ne
 
 ## Alerts
 
+Most alerts don't need a condition written: choosing an alert's **Event** writes it for you (see [Alerts](/info/alerts/#event)). These are for Custom alerts, and to show what some events write.
+
 An alert's condition is checked about once a second, and the alert fires **every** time it's true. `becameTrue(...)`, `changed(...)`, and `was(...)` are what turn "true for ten minutes" into "true at one instant".
 
 ### Fire once, when something first becomes true
@@ -197,7 +199,7 @@ becameTrue(currentLevel.bigBlind >= 100)
 becameTrue(secondsLeftInLevel <= 60) && currentLevel.isBlindLevel
 ```
 
-This is the built-in **near end of level** alert. Without the `becameTrue` it would fire sixty times.
+This is the built-in **Level near end** alert, and what the **Level near end** event writes for every level at 1 minute. Without the `becameTrue` it would fire sixty times.
 
 ### Somebody just busted
 
@@ -213,7 +215,7 @@ currentPlayerCount < was(currentPlayerCount)
 (changed(levelIndex) || becameTrue(isInGame)) && currentLevel.isBlindLevel && currentLevel.bigBlind > 0
 ```
 
-This is the built-in **blinds changed** alert. The first half is the level changing; the second is play beginning, which is a blind change too — from nothing to the opening blinds. That half is what announces the blinds in a structure with no pregame level, where the timer starts *on* the first blind level and so never advances onto it.
+This is the built-in **Level start** alert, and what the **Level start** event writes for every level. The first half is the level changing; the second is play beginning, which is a blind change too — from nothing to the opening blinds. That half is what announces the blinds in a structure with no pregame level, where the timer starts *on* the first blind level and so never advances onto it. For one level, the event writes `blindLevelNumber == 3` in place of `currentLevel.bigBlind > 0`.
 
 With TTS text:
 

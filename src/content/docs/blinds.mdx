@@ -58,9 +58,9 @@ When you create a new tournament, **Copy settings from** brings the blind struct
 
 Open **Blind structure** from the navigation drawer. Each level is numbered and shows its blinds, ante, and duration — for example `6: 100/200, ante 25, 20 min.`
 
-The number is the one directors call out, so it counts blind levels only. Breaks and pregame carry no number and don't consume one — a break sitting between levels 4 and 5 leaves the next blind level as 5. The same numbering appears in the timer's **Go to level** menu and in the mini timer.
+The number is the one directors call out, so it counts blind levels only. Breaks are numbered among the breaks instead (`Break 2, 10 min.`), and the pregame carries no number, so a break sitting between levels 4 and 5 leaves the next blind level as 5. The same numbering appears in the timer's **Go to level** menu, the mini timer, the level editor's title, and the [log](/info/log/).
 
-Break levels are shown with a coffee cup icon, blind levels with a card icon. If the generator added a break before the first blind level, it appears as **Pregame** rather than Break — a buffer for players arriving and buying in.
+Break levels are shown with a coffee cup icon, blind levels with a card icon. If the generator added a break before the first blind level, it appears as **Pregame** rather than Break — a buffer for players arriving and buying in. A bell after a level's description means it has an [alert of its own](/info/alerts/#level-alerts) that's on.
 
 A star icon marks the estimated last level: the level whose big blind reaches the point where the tournament is expected to end, based on player count and chips in play. Tap it to see the numbers behind the estimate. The summary at the top of the list, the duration and the number of blind levels and breaks, runs through this level, and **Spare blind levels** counts the blind levels after it.
 
@@ -79,6 +79,8 @@ Tap any level to open its settings. You can change:
 - **Color up** — Toggle whether this level is where a denomination the blinds have outgrown comes off the table. By default a break is one and a blind level isn't, unless the tournament has no breaks at all, in which case every level is. Greyed out when **Color up chips** is `Never`, and on the pregame break, since nothing can come off the table before play starts.
 
 You can also switch a level between **Blind** and **Break** using the segmented button at the top.
+
+The editor ends with an **Alerts** section on blind levels and breaks (not the pregame), listing the alerts that play at just that level, with **Add alert** to add one. See [Level alerts](/info/alerts/#level-alerts).
 
 :::note
 Two link toggles sit beside the fields, both on by default: one ties the small blind to the big blind, the other ties the ante to the big blind. While linked, editing any one value adjusts the others proportionally. Tap a link icon to break that link and edit the value on its own.
@@ -106,7 +108,7 @@ Drag the handle on any level tile to move it up or down in the list. This lets y
 
 ## Deleting levels
 
-Swipe left on any level to delete it. To remove all levels at once, open the app bar's **⋯** menu and tap **Clear all levels**. It asks for confirmation, since this can't be undone.
+Swipe left on any level to delete it. Its own alerts are turned off rather than moved to another level (see [When levels change](/info/alerts/#when-levels-change)). To remove all levels at once, open the app bar's **⋯** menu and tap **Clear all levels**. It asks for confirmation, since this can't be undone.
 
 ## Running out of levels
 

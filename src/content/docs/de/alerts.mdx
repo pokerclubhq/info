@@ -6,7 +6,7 @@ description: Wie du Audio- und Sprachausgabe-Warnungen in Poker Club HQ einricht
 import { Image } from 'astro:assets';
 import alerts00001 from '../../../assets/alerts/alerts-00001.png';
 
-Auf dem Warnungen-Bildschirm richtest du Audioclips und Sprachansagen ein, die während deines Turniers automatisch bei Bedingungen ausgelöst werden, die du festlegst.
+Auf dem Warnungen-Bildschirm richtest du Audioclips und Sprachansagen ein, die während deines Turniers automatisch abgespielt werden: zu Beginn jedes Levels, eine Minute vor dem Ende einer Pause, auf einem bestimmten Level oder in einer bestimmten Pause, wenn nur noch neun Spieler übrig sind, oder wann immer eine Bedingung, die du selbst schreibst, es sagt.
 
 :::note
 Warnungen lösen weiterhin aus, solange das Turnier geöffnet ist, egal auf welchem seiner Bildschirme du gerade bist. Einstellungen, Blinds, Spieler, Tische, Auszahlungen, Protokoll, Statistiken und Warnungen liegen alle über dem Timer, ein Wechsel dorthin schaltet also nichts stumm. Erst wenn du das Turnier verlässt, hören sie auf.
@@ -19,19 +19,23 @@ Still bleiben sie dagegen bei pausiertem Timer, und sie werden übersprungen, we
 Jedes Turnier startet mit einem Satz eingebauter Warnungen für Blind- und Ante-Wechsel, Pausen, Knockouts und den [Hand-Timer](/info/de/hand-timer/). Jede Warnung in der Liste zeigt:
 
 - **Glockensymbol**: antippen, um die Warnung ein- oder auszuschalten
-- **Name der Warnung**: der beschreibende Titel
+- **Name der Warnung**: ihr Ereignis, etwa **Beginn des Levels** oder **Nahe dem Ende der Pause (5 Min.)**, oder der Titel einer benutzerdefinierten Warnung
 - **⋯-Menü**: die Warnung duplizieren oder löschen
 - **Ziehgriff**: zum Umsortieren durch Ziehen
 
 Warnungen laufen in der Reihenfolge ab, in der sie in der Liste stehen. Zieh sie, um diese Reihenfolge zu ändern. Die Position entscheidet nicht, ob eine Warnung auslöst, nur wann sie zu hören ist.
 
+Unter der Liste öffnet die Zeile **Level-Warnungen**, mit ihrer Anzahl, die Warnungen, die nur auf einem einzigen Blind-Level oder in einer einzigen Pause abgespielt werden. Siehe [Level-Warnungen](#level-warnungen).
+
 ## Eine Warnung hinzufügen
 
-Tippe unten in der Liste einen Namen in das Feld **Neuer Warnungstitel** und dann auf **Warnung hinzufügen**, entweder die Glocke links oder das **+** rechts, oder drücke die Eingabetaste. Beide Schaltflächen bleiben deaktiviert, bis der Name ausgefüllt und im Turnier eindeutig ist.
+Tippe unten in der Liste auf **Warnung hinzufügen**. Eine neue Warnung namens **Neue Warnung** öffnet sich mit leerem Feld **Ereignis**. Sie wird erst abgespielt, wenn du ein Ereignis wählst, und mit der Wahl bekommt sie dessen Namen.
 
 ## Eine Warnung duplizieren
 
-Wenn du eine Variante einer vorhandenen Warnung bauen willst, tippe auf ihr **⋯**-Menü und wähle **Duplizieren**. Die Kopie erscheint direkt unter dem Original, übernimmt Bedingung, Aktionen und den Ein-/Aus-Zustand und wird nach der Warnung benannt, aus der sie stammt: die Kopie von `die Blinds haben sich geändert` heißt `die Blinds haben sich geändert Kopie`, die nächste `die Blinds haben sich geändert Kopie 2`. Umbenennen kannst du sie im Detailbildschirm.
+Wenn du eine Variante einer vorhandenen Warnung bauen willst, tippe auf ihr **⋯**-Menü und wähle **Duplizieren**. Die Kopie erscheint direkt unter dem Original, übernimmt Bedingung, Aktionen und den Ein-/Aus-Zustand und wird nach der Warnung benannt, aus der sie stammt: Die Kopie von **Beginn des Levels** heißt **Beginn des Levels Kopie**, die nächste **Beginn des Levels Kopie 2**.
+
+Jedes Ereignis gehört zu einer Warnung, der ersten in der Liste, die es hat. Die Kopie erscheint deshalb als **Benutzerdefiniert** und wird zusammen mit dem Original abgespielt. Soll sie zu einem anderen Moment kommen, öffne sie und wähle ein anderes Ereignis, ein anderes Level oder eine andere Minutenzahl.
 
 Aktionen haben im Detailbildschirm einer Warnung dasselbe Menü. So lässt sich eine Sprachausgabe-Zeile duplizieren und umformulieren, statt sie neu zu bauen.
 
@@ -39,13 +43,55 @@ Aktionen haben im Detailbildschirm einer Warnung dasselbe Menü. So lässt sich 
 
 Tippe eine Warnung an, um ihren Detailbildschirm zu öffnen. Dort stellst du ein:
 
+### Ereignis
+
+Wann die Warnung abgespielt wird. Wähle ein Ereignis, darunter erscheinen nur die Angaben, die es braucht:
+
+| Ereignis | Wird abgespielt | Angaben |
+| --- | --- | --- |
+| **Beginn des Levels** | Wenn ein Blind-Level beginnt, auch das erste, wenn das Spiel startet | **Level** |
+| **Nahe dem Ende des Levels** | Eine Anzahl Minuten, bevor ein Blind-Level endet | **Level**, **Minuten** |
+| **Beginn der Pause** | Wenn eine Pause beginnt | **Pause** |
+| **Nahe dem Ende der Pause** | Eine Anzahl Minuten, bevor eine Pause endet | **Pause**, **Minuten** |
+| **Das Turnier beginnt bald** | Wenn der Timer im Vorspiel gestartet wird und davon noch mehr als 100 Sekunden übrig sind | |
+| **Nahe dem Ende des Vorspiels** | Eine Anzahl Minuten, bevor das Vorspiel endet | **Minuten** |
+| **Beginn des Turniers** | Wenn das Spiel beginnt | |
+| **Nahe dem Ende der Rebuys** | Eine Anzahl Minuten, bevor die Rebuys enden | **Minuten** |
+| **Verbleibende Spieler** | Wenn Knockouts das Feld auf eine Anzahl Spieler bringen | **Spieler** |
+| **Turnier pausiert** | Wenn der Timer während des Spiels pausiert wird | |
+| **Turnier fortgesetzt** | Wenn der Timer nach einer Pause wieder gestartet wird | |
+| **Hand-Timer Start** | Wenn der [Hand-Timer](/info/de/hand-timer/) startet | |
+| **Hand-Timer Ende** | Wenn der Hand-Timer abläuft | |
+| **Benutzerdefiniert** | Wann immer eine Bedingung, die du schreibst, es sagt | |
+
+**Level** bietet **Jedes Level** oder ein einzelnes Blind-Level, angezeigt mit seinen Blinds (**Level 3 · 100/200**), und **Pause** bietet **Jede Pause** oder eine einzelne Pause. Pausen werden unter den Pausen nummeriert, so wie die [Blind-Liste](/info/de/blinds/#die-blind-liste-ansehen) sie zeigt, **Pause 2** ist also die zweite Pause. Eine Warnung für ein einzelnes Level oder eine einzelne Pause ist eine [Level-Warnung](#level-warnungen).
+
+Eine Warnung trägt ihr Ereignis als Titel: **Beginn des Levels**, **Beginn von Level 3**, **Nahe dem Ende der Pause (5 Min.)**, **9 Spieler übrig**. Bei der 1-Minuten-Warnung eines Levels oder einer Pause fehlen die Minuten.
+
+Ein paar Dinge dazu:
+
+- **Ein Countdown braucht ein ausreichend langes Level.** Ein Level, das nicht länger ist als die Minuten der Warnung, steckt schon bei seinem Beginn mitten darin, die Warnung kann dort also nicht kommen. Gilt das für jedes Level, in dem sie herunterzählt, steht das in einer Zeile unter dem Feld.
+- **Nahe dem Ende des Vorspiels** zählt bis zum Ende jedes Vorspiel-Levels herunter, eine Struktur mit zwei Vorspiel-Leveln hört sie also zweimal.
+- **Verbleibende Spieler** wird einmal abgespielt, wenn die Anzahl während des Spiels die Zahl erreicht, auch wenn ein doppelter Knockout sie überspringt. Zu Beginn kommt sie nicht, wenn weniger Spieler eingekauft haben, und sie kommt erneut, wenn ein Re-Entry die Anzahl wieder über die Zahl hebt und sie danach wieder fällt.
+- **Minuten** und **Spieler** werden gespeichert, wenn du das Feld verlässt oder die Eingabetaste drückst.
+
+#### Eine Warnung pro Ereignis
+
+Jedes Ereignis hat eine Warnung. Wählst du in einer Warnung, die ihr Ereignis schon hatte, ein anderes Ereignis, Level oder eine andere Pause, wandert sie deshalb nicht dorthin: Der Editor öffnet die Warnung, die dort abgespielt wird, oder fragt, falls es keine gibt, ob er eine mit den Aktionen dieser Warnung erstellen soll. Änderst du die Minuten oder Spieler auf eine Zahl, die eine andere Warnung schon hat, fragt er, ob er stattdessen diese öffnen soll.
+
+Eine neue Warnung, oder eine, die beim Öffnen benutzerdefiniert war, ändert sich dagegen mit jeder Wahl, damit du sie anpassen kannst, bis sie stimmt. Ein Ereignis, das schon vergeben ist, beginnt bei seiner ersten freien Wahl: Bei einer neuen Warnung beginnt **Beginn des Levels** bei **Beginn von Level 1**, denn der Beginn jedes Levels gehört der eingebauten Warnung **Beginn des Levels**. Ein Ereignis ohne freie Wahl, etwa **Turnier pausiert**, öffnet die Warnung, die es hat, und schaltet sie ein, und eine neue Warnung ohne Aktionen verschwindet.
+
+#### Benutzerdefiniert
+
+Wähle **Benutzerdefiniert**, um die Bedingung selbst zu schreiben. Dann erscheinen die Felder **Titel** und **Bedingung**, die Bedingung mit der des Ereignisses als Ausgangspunkt, sodass du sie anpassen kannst, statt sie neu zu schreiben. Eine Warnung, deren Bedingung zu keinem Ereignis passt, erscheint als benutzerdefiniert, mit einer Zeile unter **Ereignis**, die sagt, dass die Bedingung bestimmt, wann sie abgespielt wird.
+
 ### Titel
 
-Der Anzeigename der Warnung.
+Nur eine benutzerdefinierte Warnung hat einen, denn jede andere trägt ihr Ereignis als Titel. Er muss sich von Namen und Titel jeder anderen Warnung unterscheiden.
 
 ### Bedingung
 
-Ein Auslöse-Ausdruck, der bestimmt, wann die Warnung greift. Es ist ein Ausdruck, der aus Turnierwerten wahr oder falsch ergibt. Die Sprache steht unter [Skripte](/info/de/scripting/), alles Referenzierbare unter [Turnierdaten](/info/de/scripting-data/).
+Nur sichtbar, wenn **Ereignis** auf **Benutzerdefiniert** steht: ein Auslöse-Ausdruck, der bestimmt, wann die Warnung greift. Es ist ein Ausdruck, der aus Turnierwerten wahr oder falsch ergibt. Die Sprache steht unter [Skripte](/info/de/scripting/), alles Referenzierbare unter [Turnierdaten](/info/de/scripting-data/).
 
 Tippe auf die Schaltfläche **Skript-Explorer**, das Symbol `{ }` in der Symbolleiste, um die Turnierwerte zu durchsuchen, auf die du zugreifen kannst.
 
@@ -59,7 +105,13 @@ Zwei Dinge lassen sich weiterhin nicht beurteilen: ein Vergleich, der `was(...)`
 Auch die **Vorschau** prüft die Bedingung nicht: Sie spielt die Aktionen der Warnung einfach ab. Lass den Timer laufen, um einen Auslöser wirklich zu sehen.
 :::
 
+### Nicht abspielen, wenn eine Level-Warnung abgespielt wird
+
+Warnungen in der Warnungsliste haben diesen Schalter unter **Ereignis**, eine Level-Warnung hat an seiner Stelle einen Hinweis. Siehe [Statt der üblichen Warnung](#statt-der-üblichen-warnung).
+
 ## Einmal auslösen statt jede Sekunde
+
+Jedes Ereignis wird schon von sich aus einmal abgespielt, in seinem Moment. Dieser Abschnitt ist für die Bedingungen, die du in benutzerdefinierten Warnungen schreibst.
 
 Die Bedingung wird bei laufendem Timer etwa **einmal pro Sekunde** geprüft, und die Warnung löst jedes Mal aus, wenn sie wahr ergibt. Eine einfache Bedingung wie `currentLevel.bigBlind >= 100` löst also die ganze Zeit über einmal pro Sekunde aus, solange der Big Blind bei 100 oder darüber liegt.
 
@@ -81,6 +133,44 @@ Bedingungen, die vor diesen Funktionen entstanden sind, nutzten eine Variable `p
 :::
 
 Weitere Bedingungen zum Kopieren, darunter der eingebaute Knockout-Auslöser, stehen auf der Seite [Beispiele](/info/de/scripting-examples/#warnungen).
+
+## Level-Warnungen
+
+Eine Level-Warnung wird nur auf einem einzigen Blind-Level oder in einer einzigen Pause abgespielt: eine Begrüßung auf Level 1, eine Ansage zum Chips-Tauschen in Pause 2, ein letzter Aufruf, bevor Level 6 endet. Dafür wählst du als Ereignis **Beginn des Levels**, **Nahe dem Ende des Levels**, **Beginn der Pause** oder **Nahe dem Ende der Pause** und dann ein einzelnes Level oder eine einzelne Pause statt aller.
+
+Level-Warnungen stehen nicht in der Warnungsliste. Tippe auf die Zeile **Level-Warnungen** darunter, dann siehst du sie unter ihren Leveln, in der Reihenfolge, in der die Struktur sie spielt. Jede zeigt nur, wann sie in ihrem Level kommt: **Beginn**, **Noch 5 Minuten**, **Noch 1 Minute**. Glocke, **⋯**-Menü und Wischen funktionieren wie in der Warnungsliste, und **Warnung hinzufügen** legt eine neue Warnung zum Einrichten an. Eine Level-Warnung, deren Level es im Turnier nicht gibt, steht ganz unten und ist, solange sie eingeschaltet ist, rot markiert, denn sie wird nie abgespielt.
+
+In derselben Sekunde kommen Level-Warnungen nach den Warnungen der Warnungsliste, **Beginn der Pause** also vor der Ansage zum Chips-Tauschen einer Pause.
+
+:::tip
+Sollen mehrere Level eine eigene Ansage bekommen, richte die erste ein, wähle dann in ihrem Feld **Level** das nächste Level und tippe auf **Erstellen**. Die neue Warnung startet mit denselben Aktionen, bereit zum Umformulieren.
+:::
+
+### Im Level-Editor
+
+Der Editor jedes Blind-Levels und jeder Pause (tippe sie in der [Blind-Liste](/info/de/blinds/#ein-level-bearbeiten) an) endet mit dem Abschnitt **Warnungen**, der die Warnungen dieses Levels auflistet. **Warnung hinzufügen** startet dort eine neue Warnung auf diesem Level: bei seinem Beginn, oder wenn der schon eine Warnung hat, 1 Minute vor seinem Ende, dann 2 und so weiter. Das Vorspiel hat keine Level-Warnungen.
+
+In der Blind-Liste zeigt eine Glocke hinter der Beschreibung eines Levels, dass es eine eingeschaltete Level-Warnung hat.
+
+### Statt der üblichen Warnung
+
+Auf einem Level mit eigener Warnung kommt auch die Warnung, die in diesem Moment jedes Levels abgespielt wird: **Beginn des Levels** sagt die Blinds an, danach kommt die Warnung des Levels. Willst du nur die Warnung des Levels hören, öffne **Beginn des Levels** und schalte **Nicht abspielen, wenn eine Level-Warnung abgespielt wird** ein. Sie wird dann in jeder Sekunde übersprungen, in der eine Level-Warnung abgespielt wird. Jedes Level mit eigener Warnung zu seinem Beginn spielt also diese, und die anderen Level sagen weiter ihre Blinds an.
+
+- **Nur Level-Warnungen zählen.** Ein Knockout in derselben Sekunde bringt nichts zum Schweigen.
+- **Es gilt pro Moment, nicht pro Level.** Ist der Schalter an, ersetzt auch eine Begrüßung auf Level 1 dort die Blinds-Ansage. Willst du beides hören, nimm die Blinds-Ansage in die Begrüßung auf. So bestimmst du auch ihre Reihenfolge.
+- **Level-Warnungen haben den Schalter nicht.** Ihr Detailbildschirm zeigt an seiner Stelle einen Hinweis, der die Warnung nennt, die im selben Moment kommt.
+
+### Wenn sich Level ändern
+
+Level-Warnungen folgen ihrem Level. Löschst du ein Level, ziehst es an eine andere Stelle, fügst eins mit **Davor hinzufügen** oder **Danach hinzufügen** ein oder schaltest ein Level zwischen Blind-Level und Pause um, bleibt jede Level-Warnung bei ihrem Level und bekommt ihren neuen Namen: Wird Level 1 gelöscht, wird aus **Beginn von Level 3** dann **Beginn von Level 2**.
+
+Eine Level-Warnung, deren Level gelöscht oder zum Vorspiel-Level wird, wird ausgeschaltet und behält ihre Nummer, damit sie nie auf dem falschen Level kommt. Rückt eine andere Warnung auf dasselbe Level und denselben Moment, wandert die alte als benutzerdefiniert ans Ende der Warnungsliste, mit einer Nummer hinter ihrem Namen (**Beginn von Level 3 2**), damit du sie löschen oder weiterverwenden kannst.
+
+Ersetzt du die ganze Struktur, bleiben die Level-Warnungen bei ihren Nummern: beim Generieren der Blinds, beim Importieren einer Struktur und bei **Alle Level löschen**.
+
+:::note
+Ältere Versionen der App spielen Level-Warnungen ab, listen sie aber zusammen mit den anderen Warnungen und verschieben sie nicht, wenn sich Level ändern. Außerdem ignorieren sie **Nicht abspielen, wenn eine Level-Warnung abgespielt wird**, und wenn eine davon das Turnier speichert, ist der Schalter auf jedem Gerät wieder aus. Halte deshalb jedes Gerät, auf dem das Turnier läuft, auf dem neuesten Stand.
+:::
 
 ## Aktionen
 
@@ -157,7 +247,7 @@ Zwei Dinge dazu solltest du wissen. Die Einstellung gilt nur für das Gerät, au
 
 ## Umsortieren, duplizieren und löschen
 
-- **Warnungen umsortieren**: zieh den Griff an einer Warnung in der Hauptliste
+- **Warnungen umsortieren**: zieh den Griff an einer Warnung in der Hauptliste. Level-Warnungen haben keinen Griff, denn ihre Level bestimmen ihre Reihenfolge.
 - **Aktionen umsortieren**: zieh die Aktionen im Detailbildschirm einer Warnung
 - **Eine Warnung oder Aktion duplizieren**: tippe auf ihr **⋯**-Menü und wähle **Duplizieren**
 - **Eine Warnung löschen**: wische in der Hauptliste nach links, oder nimm ihr **⋯**-Menü
@@ -169,9 +259,11 @@ Tippe auf das führende Symbol einer Warnung oder Aktion, um sie umzuschalten. W
 
 ## Rückgängig machen und wiederholen
 
-Jede Änderung an den Warnungen lässt sich rückgängig machen. Die Schaltflächen **Rückgängig machen** (↶) und **Wiederholen** (↷) sitzen in der Symbolleiste jedes Warnungsbildschirms: in der Hauptliste, im Detailbildschirm einer Warnung und in den Editoren für Audio und Sprachausgabe. Du kannst also von dort zurückgehen, wo du die Änderung gemacht hast.
+Jede Änderung an den Warnungen lässt sich rückgängig machen. Die Schaltflächen **Rückgängig machen** (↶) und **Wiederholen** (↷) sitzen in der Symbolleiste jedes Warnungsbildschirms: in der Hauptliste, bei den Level-Warnungen, im Detailbildschirm einer Warnung und in den Editoren für Audio und Sprachausgabe. Du kannst also von dort zurückgehen, wo du die Änderung gemacht hast.
 
-Das gilt für alles: Warnungen hinzufügen, duplizieren und löschen, umbenennen, umsortieren, ein- und ausschalten, eine Bedingung oder eine Aktion bearbeiten, auf Standardwerte zurücksetzen und importieren. Eine weggewischte Warnung kommt mit einem Tipp zurück.
+Das gilt für alles: Warnungen hinzufügen, duplizieren und löschen, umbenennen, umsortieren, ein- und ausschalten, ein Ereignis wählen, eine Bedingung oder eine Aktion bearbeiten, auf Standardwerte zurücksetzen und importieren. Eine weggewischte Warnung kommt mit einem Tipp zurück.
+
+Der Abschnitt Warnungen im Level-Editor hat kein eigenes Rückgängig machen, aber eine dort gelöschte Warnung kommt mit Rückgängig machen auf jedem Warnungsbildschirm zurück.
 
 Ein paar Details dazu:
 

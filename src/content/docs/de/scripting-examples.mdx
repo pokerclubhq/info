@@ -193,6 +193,8 @@ Das sind die echten Bedingungen der eingebauten Widgets Auszahlungen, Blinds und
 
 ## Warnungen
 
+Die meisten Warnungen brauchen keine selbst geschriebene Bedingung: Das **Ereignis** einer Warnung schreibt sie für dich (siehe [Warnungen](/info/de/alerts/#ereignis)). Diese Beispiele sind für benutzerdefinierte Warnungen und zeigen, was manche Ereignisse schreiben.
+
 Die Bedingung einer Warnung wird etwa einmal pro Sekunde geprüft, und die Warnung löst **jedes** Mal aus, wenn sie wahr ist. `becameTrue(...)`, `changed(...)` und `was(...)` sind das, was aus „zehn Minuten lang wahr“ ein „in genau diesem Moment wahr“ macht.
 
 ### Einmal auslösen, sobald etwas erstmals wahr wird
@@ -211,7 +213,7 @@ becameTrue(currentLevel.bigBlind >= 100)
 becameTrue(secondsLeftInLevel <= 60) && currentLevel.isBlindLevel
 ```
 
-Das ist die eingebaute Warnung **nahe dem Ende des Levels**. Ohne das `becameTrue` würde sie sechzigmal auslösen.
+Das ist die eingebaute Warnung **Nahe dem Ende des Levels**, und das schreibt das Ereignis **Nahe dem Ende des Levels** für jedes Level bei 1 Minute. Ohne das `becameTrue` würde sie sechzigmal auslösen.
 
 ### Gerade ist jemand ausgeschieden
 
@@ -227,7 +229,7 @@ currentPlayerCount < was(currentPlayerCount)
 (changed(levelIndex) || becameTrue(isInGame)) && currentLevel.isBlindLevel && currentLevel.bigBlind > 0
 ```
 
-Das ist die eingebaute Warnung **Blinds geändert**. Die erste Hälfte ist der Levelwechsel, die zweite der Beginn des Spiels — auch das ist eine Änderung der Blinds, nämlich von nichts auf die Startblinds. Diese Hälfte ist es, die die Blinds in einer Struktur ohne Vorlauflevel ansagt: Dort startet der Timer *auf* dem ersten Blind-Level und wechselt somit nie darauf.
+Das ist die eingebaute Warnung **Beginn des Levels**, und das schreibt das Ereignis **Beginn des Levels** für jedes Level. Die erste Hälfte ist der Levelwechsel, die zweite der Beginn des Spiels — auch das ist eine Änderung der Blinds, nämlich von nichts auf die Startblinds. Diese Hälfte ist es, die die Blinds in einer Struktur ohne Vorlauflevel ansagt: Dort startet der Timer *auf* dem ersten Blind-Level und wechselt somit nie darauf. Für ein einzelnes Level schreibt das Ereignis `blindLevelNumber == 3` statt `currentLevel.bigBlind > 0`.
 
 Mit diesem TTS-Text:
 

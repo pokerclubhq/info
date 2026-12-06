@@ -58,9 +58,9 @@ Legst du ein neues Turnier an, übernimmt **Einstellungen kopieren von** die Bli
 
 Öffne **Blind-Struktur** über das Navigationsmenü. Jedes Level ist nummeriert und zeigt seine Blinds, die Ante und die Dauer, zum Beispiel `6: 100/200, Ante 25, 20 Min.`
 
-Die Nummer ist die, die Turnierleiter ausrufen, sie zählt also nur Blind-Level. Pausen und das Vorspiel tragen keine Nummer und verbrauchen auch keine. Eine Pause zwischen Level 4 und 5 lässt das nächste Blind-Level also 5 bleiben. Dieselbe Nummerierung erscheint im Menü **Gehe zu Level** des Timers und im Mini-Timer.
+Die Nummer ist die, die Turnierleiter ausrufen, sie zählt also nur Blind-Level. Pausen werden stattdessen unter den Pausen nummeriert (`Pause 2, 10 Min.`), und das Vorspiel trägt keine Nummer. Eine Pause zwischen Level 4 und 5 lässt das nächste Blind-Level also 5 bleiben. Dieselbe Nummerierung erscheint im Menü **Gehe zu Level** des Timers, im Mini-Timer, im Titel des Level-Editors und im [Protokoll](/info/de/log/).
 
-Pausen-Level sind mit einer Kaffeetasse gekennzeichnet, Blind-Level mit einem Karten-Symbol. Hat der Generator vor dem ersten Blind-Level eine Pause eingefügt, erscheint sie als **Vorspiel** statt als Pause, ein Puffer für ankommende Spieler und ihre Buy-ins.
+Pausen-Level sind mit einer Kaffeetasse gekennzeichnet, Blind-Level mit einem Karten-Symbol. Hat der Generator vor dem ersten Blind-Level eine Pause eingefügt, erscheint sie als **Vorspiel** statt als Pause, ein Puffer für ankommende Spieler und ihre Buy-ins. Eine Glocke hinter der Beschreibung eines Levels heißt, dass es eine [eigene Warnung](/info/de/alerts/#level-warnungen) hat, die eingeschaltet ist.
 
 Ein Stern markiert das geschätzte letzte Level: das Level, dessen Big Blind den Punkt erreicht, an dem das Turnier voraussichtlich endet, ausgehend von Spielerzahl und Chips im Spiel. Tippe darauf, um die Zahlen hinter der Schätzung zu sehen. Die Zusammenfassung oben in der Liste, also die Dauer und die Zahl der Blindlevel und Pausen, reicht bis zu diesem Level, und **Reserve-Blindlevel** zählt die Blindlevel danach.
 
@@ -79,6 +79,8 @@ Tippe auf ein Level, um seine Einstellungen zu öffnen. Ändern kannst du:
 - **Chips tauschen**: Schalter dafür, ob auf diesem Level eine Stückelung vom Tisch geht, die die Blinds überholt haben. Von Haus aus ist eine Pause einer und ein Blind-Level nicht, außer das Turnier hat gar keine Pausen: dann ist es jedes Level. Ausgegraut, wenn **Kleine Chips tauschen** auf `Nie` steht, und bei der Pause vor dem Spiel, denn vor dem ersten Blind kann nichts vom Tisch gehen.
 
 Über die Segment-Schaltfläche oben kannst du ein Level außerdem zwischen **Blind** und **Pause** umschalten.
+
+Bei Blind-Leveln und Pausen (nicht beim Vorspiel) endet der Editor mit dem Abschnitt **Warnungen**. Er listet die Warnungen, die nur auf diesem Level abgespielt werden, und mit **Warnung hinzufügen** fügst du eine hinzu. Siehe [Level-Warnungen](/info/de/alerts/#level-warnungen).
 
 :::note
 Neben den Feldern sitzen zwei Verknüpfungsschalter, beide von Haus aus an: Der eine bindet den Small Blind an den Big Blind, der andere die Ante an den Big Blind. Solange sie verknüpft sind, passt das Bearbeiten eines Werts die anderen proportional an. Tippe auf ein Kettensymbol, um die Verknüpfung zu lösen und den Wert einzeln zu bearbeiten.
@@ -106,7 +108,7 @@ Zieh den Griff an einer Level-Kachel, um sie in der Liste nach oben oder unten z
 
 ## Level löschen
 
-Wische auf einem Level nach links, um es zu löschen. Um alle Level auf einmal zu entfernen, öffnest du das **⋯**-Menü in der Symbolleiste und tippst auf **Alle Level löschen**. Es folgt eine Rückfrage, denn das lässt sich nicht rückgängig machen.
+Wische auf einem Level nach links, um es zu löschen. Seine eigenen Warnungen werden dabei ausgeschaltet, statt auf ein anderes Level zu wandern (siehe [Wenn sich Level ändern](/info/de/alerts/#wenn-sich-level-ändern)). Um alle Level auf einmal zu entfernen, öffnest du das **⋯**-Menü in der Symbolleiste und tippst auf **Alle Level löschen**. Es folgt eine Rückfrage, denn das lässt sich nicht rückgängig machen.
 
 ## Wenn die Level ausgehen
 
