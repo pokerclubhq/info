@@ -25,7 +25,7 @@ Every tournament starts with a set of built-in alerts covering blind and ante ch
 
 Alerts play in the order they appear in the list. Drag them to change that order — position doesn't decide whether an alert fires, only when it's heard.
 
-Below the list, the **Level alerts** row, with how many there are, opens the alerts that play at just one blind level or break. See [Level alerts](#level-alerts).
+Below the list, the **Level-specific alerts** row, with how many there are, opens the alerts that play at just one blind level or break. See [Level-specific alerts](#level-specific-alerts).
 
 ## Adding an alert
 
@@ -64,7 +64,7 @@ When the alert plays. Choose an event, and only the choices it needs appear belo
 | **Hand timer end** | When the hand timer runs out | |
 | **Custom** | Whenever a condition you write says so | |
 
-**Level** offers **Every level** or one blind level, shown with its blinds (**Level 3 · 100/200**), and **Break** offers **Every break** or one break. Breaks are numbered among the breaks, as the [Blinds list](/info/blinds/#viewing-the-blind-list) shows them, so **Break 2** is the second break. An alert for one level or break is a [level alert](#level-alerts).
+**Level** offers **Every level** or one blind level, shown with its blinds (**Level 3 · 100/200**), and **Break** offers **Every break** or one break. Breaks are numbered among the breaks, as the [Blinds list](/info/blinds/#viewing-the-blind-list) shows them, so **Break 2** is the second break. An alert for one level or break is a [level-specific alert](#level-specific-alerts).
 
 An alert is titled by its event: **Level start**, **Level 3 start**, **Break near end (5 min.)**, **9 players left**. A level's or break's 1-minute warning leaves the minutes out.
 
@@ -105,9 +105,9 @@ Two things it still can't judge. A comparison written with `was(...)` directly, 
 **Preview** doesn't test the condition either: it plays the alert's actions outright. Run the timer to see a trigger fire.
 :::
 
-### Don’t play when a level alert plays
+### Don’t play when a level-specific alert plays
 
-Alerts in the Alerts list have this switch below **Event**, and a level alert has a hint in its place. See [Instead of the usual alert](#instead-of-the-usual-alert).
+Alerts in the Alerts list have this switch below **Event**, and a level-specific alert has a hint in its place. See [Instead of the usual alert](#instead-of-the-usual-alert).
 
 ## Firing once instead of every second
 
@@ -134,13 +134,13 @@ Conditions written before these existed used a `previous` variable — `levelInd
 
 More conditions to copy, including the built-in knockout trigger, are on the [Examples](/info/scripting-examples/#alerts) page.
 
-## Level alerts
+## Level-specific alerts
 
-A level alert plays at just one blind level or break: a welcome at Level 1, a color-up announcement on Break 2, a last call before level 6 ends. To make one, choose **Level start**, **Level near end**, **Break start**, or **Break near end** as the event, then one level or break instead of every one.
+A level-specific alert plays at just one blind level or break: a welcome at Level 1, a color-up announcement on Break 2, a last call before level 6 ends. To make one, choose **Level start**, **Level near end**, **Break start**, or **Break near end** as the event, then one level or break instead of every one.
 
-Level alerts aren't in the Alerts list. Tap the **Level alerts** row below it to see them under their levels, in the order the structure plays them, each showing only when it plays in its level: **Starts**, **5 minutes left**, **1 minute left**. The bell, **⋯** menu, and swipe work as in the Alerts list, and **Add alert** adds a new alert to set up. A level alert whose level isn't in the tournament is listed last and, while it's on, flagged in red, since it never plays.
+Level-specific alerts aren't in the Alerts list. Tap the **Level-specific alerts** row below it to see them under their levels, in the order the structure plays them, each showing only when it plays in its level: **Starts**, **5 minutes left**, **1 minute left**. The bell, **⋯** menu, and swipe work as in the Alerts list, and **Add alert** adds a new alert to set up. A level-specific alert whose level isn't in the tournament is listed last and, while it's on, flagged in red, since it never plays.
 
-In the same second, level alerts play after the alerts in the Alerts list, so **Break start** plays before a break's color-up announcement.
+In the same second, level-specific alerts play after the alerts in the Alerts list, so **Break start** plays before a break's color-up announcement.
 
 :::tip
 To give several levels their own announcement, set up the first one, then choose the next level in its **Level** field and tap **Create**. The new alert starts with the same actions, ready to reword.
@@ -148,28 +148,28 @@ To give several levels their own announcement, set up the first one, then choose
 
 ### In the level editor
 
-The editor of each blind level and break (tap it in the [Blinds list](/info/blinds/#editing-a-level)) ends with an **Alerts** section, listing that level's alerts. **Add alert** there starts a new alert at the level: at its start, or if that already has an alert, 1 minute before its end, then 2, and so on. The pregame has no level alerts.
+The editor of each blind level and break (tap it in the [Blinds list](/info/blinds/#editing-a-level)) ends with an **Alerts** section, listing that level's alerts. **Add alert** there starts a new alert at the level: at its start, or if that already has an alert, 1 minute before its end, then 2, and so on. The pregame has no level-specific alerts.
 
-In the Blinds list, a bell after a level's description shows that it has a level alert that's on.
+In the Blinds list, a bell after a level's description shows that it has a level-specific alert that's on.
 
 ### Instead of the usual alert
 
-At a level with its own alert, the alert that plays at that moment of every level plays too: **Level start** announces the blinds, then the level's alert plays. To hear only the level's alert, open **Level start** and turn on **Don’t play when a level alert plays**. It's then skipped in any second where a level alert plays, so every level with its own start alert plays that instead, and the other levels still announce their blinds.
+At a level with its own alert, the alert that plays at that moment of every level plays too: **Level start** announces the blinds, then the level's alert plays. To hear only the level's alert, open **Level start** and turn on **Don’t play when a level-specific alert plays**. It's then skipped in any second where a level-specific alert plays, so every level with its own start alert plays that instead, and the other levels still announce their blinds.
 
-- **Only level alerts count.** A knockout in the same second silences nothing.
+- **Only level-specific alerts count.** A knockout in the same second silences nothing.
 - **It works by moment, not by level.** With it on, a welcome at Level 1 replaces the blinds announcement there too. To hear both, add the blinds announcement to the welcome alert, which also lets you choose their order.
-- **Level alerts don't have the switch.** Their detail screen has a hint in its place, naming the alert that also plays at that moment.
+- **Level-specific alerts don't have the switch.** Their detail screen has a hint in its place, naming the alert that also plays at that moment.
 
 ### When levels change
 
-Level alerts follow their level. Delete a level, drag it, insert one with **Add before** or **Add after**, or switch a level between blind level and break, and each level alert stays with its level and takes its new name: when level 1 is deleted, **Level 3 start** becomes **Level 2 start**.
+Level-specific alerts follow their level. Delete a level, drag it, insert one with **Add before** or **Add after**, or switch a level between blind level and break, and each level-specific alert stays with its level and takes its new name: when level 1 is deleted, **Level 3 start** becomes **Level 2 start**.
 
-A level alert whose level is deleted, or becomes a pregame level, is turned off and keeps its number, so it never plays at the wrong level. If another alert moves onto the same level and moment, the old one goes to the end of the Alerts list as Custom, with a number added to its name (**Level 3 start 2**), for you to delete or reuse.
+A level-specific alert whose level is deleted, or becomes a pregame level, is turned off and keeps its number, so it never plays at the wrong level. If another alert moves onto the same level and moment, the old one goes to the end of the Alerts list as Custom, with a number added to its name (**Level 3 start 2**), for you to delete or reuse.
 
-Replacing the whole structure leaves level alerts on their numbers: generating the blinds, importing a structure, or clearing all levels.
+Replacing the whole structure leaves level-specific alerts on their numbers: generating the blinds, importing a structure, or clearing all levels.
 
 :::note
-Older versions of the app play level alerts, but list them with the other alerts and don't move them when levels change. They also ignore **Don’t play when a level alert plays**, and saving the tournament on one turns the switch off on every device, so keep every device that runs the tournament up to date.
+Older versions of the app play level-specific alerts, but list them with the other alerts and don't move them when levels change. They also ignore **Don’t play when a level-specific alert plays**, and saving the tournament on one turns the switch off on every device, so keep every device that runs the tournament up to date.
 :::
 
 ## Actions
@@ -247,7 +247,7 @@ Two things worth knowing about it. It applies only to the device you set it on, 
 
 ## Reordering, duplicating, and deleting
 
-- **Reorder alerts** — Drag the handle on any alert in the main list. Level alerts have no handle, since their levels set their order.
+- **Reorder alerts** — Drag the handle on any alert in the main list. Level-specific alerts have no handle, since their levels set their order.
 - **Reorder actions** — Drag actions within an alert's detail screen
 - **Duplicate an alert or action** — Tap its **⋯** menu and choose **Duplicate**
 - **Delete an alert** — Swipe left on the alert in the main list, or use its **⋯** menu
@@ -259,7 +259,7 @@ Tap the leading icon on any alert or action to toggle it. Alerts show a bell; ac
 
 ## Undo and redo
 
-Every alert edit can be undone. **Undo** (↶) and **Redo** (↷) buttons sit in the app bar of each alerts screen (the main list, Level alerts, an alert's detail screen, and the audio and text-to-speech editors), so you can step back from wherever you made the change.
+Every alert edit can be undone. **Undo** (↶) and **Redo** (↷) buttons sit in the app bar of each alerts screen (the main list, Level-specific alerts, an alert's detail screen, and the audio and text-to-speech editors), so you can step back from wherever you made the change.
 
 Undo covers everything: adding, duplicating, and deleting alerts, renaming, reordering, enabling and disabling, choosing an event, editing a condition or an action, resetting to defaults, and importing. A swiped-away alert comes back with one tap.
 
