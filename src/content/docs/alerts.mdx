@@ -19,7 +19,7 @@ They do stay quiet while the timer is paused, and they're skipped when the app w
 Every tournament starts with a set of built-in alerts covering blind and ante changes, breaks, knockouts, and the [hand timer](/info/hand-timer/). Each alert in the list shows:
 
 - **Bell icon** — Tap to enable or disable the alert
-- **Alert name** — Its event, like **Level start** or **Break near end (5 min.)**, or the title of a Custom alert
+- **Alert name** — Its event, like **Level start** or **Break near end (5 min.)**, or the title of a Custom alert or a copy
 - **⋯ menu** — Duplicate or delete the alert
 - **Drag handle** — Reorder alerts by dragging
 
@@ -35,7 +35,7 @@ Tap **Add alert** at the bottom of the list. A new alert called **New alert** op
 
 To build a variation on an alert you already have, tap its **⋯** menu and choose **Duplicate**. The copy appears directly below the original, carrying the same condition, actions, and enabled state, and it is named after the alert it came from: a copy of **Level start** is called **Level start copy**, and the next one **Level start copy 2**.
 
-Each event belongs to one alert, the first one in the list with it, so the copy shows as **Custom** and plays alongside the original. To have it play at another moment, open it and choose another event, level, or number of minutes.
+The copy has the same event as the original and plays right after it. In the Alerts list it keeps its own name, so you can tell the two apart, and a copy of a level-specific alert is listed under the same level, below the original. Drag the copy above the original and the copy shows the event instead, while the original shows its own name, with a number added if it would read the same, like **Tournament paused 2**. To have it play at another moment, open it and choose another event, level, or number of minutes: the copy itself changes, as a new alert does.
 
 Actions have the same menu inside an alert's detail screen, so a text-to-speech line can be duplicated and reworded rather than built again from scratch.
 
@@ -75,11 +75,11 @@ A few things worth knowing:
 - **Players left** plays once, as the count reaches the number during play, even when a double knockout skips past it. It doesn't play at the start when fewer players bought in, and it plays again if a re-entry takes the count back above the number and down again.
 - **Minutes** and **Players** are saved when you leave the field or press Return.
 
-#### One alert per event
+#### Changing an alert's event
 
-Each event has one alert. So in an alert that already had its event, choosing another event, level, or break doesn't move it: the editor opens the alert that plays there, or if there isn't one, asks whether to create one with this alert's actions. Changing the minutes or players to a number another alert already has asks whether to open that alert instead.
+In an alert that already had its event when you opened it, choosing another event, level, or break doesn't move it: the editor opens the alert that plays there, or if there isn't one, asks whether to create one with this alert's actions. Changing the minutes or players changes the alert itself, even to a number another alert already has, and then both play.
 
-A new alert, or one that was Custom when you opened it, changes as you choose instead, so you can adjust it until it's right. An event that's already taken starts at its first free choice: on a new alert, **Level start** starts at **Level 1 start**, since every level's start belongs to the built-in **Level start**. An event with no free choice left, like **Tournament paused**, opens the alert that has it and turns it on, and a new alert with no actions yet goes away.
+A new alert, a copy, or one that was Custom when you opened it, changes as you choose instead, so you can adjust it until it's right. An event that's already taken starts at its first free choice: on a new alert, **Level start** starts at **Level 1 start**, since every level's start belongs to the built-in **Level start**. When no choice is free, as with **Tournament paused**, which the built-in already has, or when you pick a level that already has an alert at that moment, the alert takes it anyway, and both play, one after the other.
 
 #### Custom
 
@@ -87,7 +87,7 @@ Choose **Custom** to write the condition yourself. The **Title** and **Condition
 
 ### Title
 
-Only a Custom alert has one, since any other alert is titled by its event. It has to differ from every other alert's name and title.
+Only a Custom alert has one, since any other alert is titled by its event, or a copy by its own name. It has to differ from every other alert's name and title.
 
 ### Condition
 
@@ -164,7 +164,7 @@ At a level with its own alert, the alert that plays at that moment of every leve
 
 Level-specific alerts follow their level. Delete a level, drag it, insert one with **Add before** or **Add after**, or switch a level between blind level and break, and each level-specific alert stays with its level and takes its new name: when level 1 is deleted, **Level 3 start** becomes **Level 2 start**.
 
-A level-specific alert whose level is deleted, or becomes a pregame level, is turned off and keeps its number, so it never plays at the wrong level. If another alert moves onto the same level and moment, the old one goes to the end of the Alerts list as Custom, with a number added to its name (**Level 3 start 2**), for you to delete or reuse.
+A level-specific alert whose level is deleted, or becomes a pregame level, is turned off and keeps its number, so it never plays at the wrong level. If another alert moves onto the same level and moment, the old one is listed below it, turned off, with a number added to its name (**Level 3 start 2**), for you to delete or reuse.
 
 Replacing the whole structure leaves level-specific alerts on their numbers: generating the blinds, importing a structure, or clearing all levels.
 

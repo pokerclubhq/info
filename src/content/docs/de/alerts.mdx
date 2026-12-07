@@ -19,7 +19,7 @@ Still bleiben sie dagegen bei pausiertem Timer, und sie werden übersprungen, we
 Jedes Turnier startet mit einem Satz eingebauter Warnungen für Blind- und Ante-Wechsel, Pausen, Knockouts und den [Hand-Timer](/info/de/hand-timer/). Jede Warnung in der Liste zeigt:
 
 - **Glockensymbol**: antippen, um die Warnung ein- oder auszuschalten
-- **Name der Warnung**: ihr Ereignis, etwa **Beginn des Levels** oder **Nahe dem Ende der Pause (5 Min.)**, oder der Titel einer benutzerdefinierten Warnung
+- **Name der Warnung**: ihr Ereignis, etwa **Beginn des Levels** oder **Nahe dem Ende der Pause (5 Min.)**, oder der Titel einer benutzerdefinierten Warnung oder einer Kopie
 - **⋯-Menü**: die Warnung duplizieren oder löschen
 - **Ziehgriff**: zum Umsortieren durch Ziehen
 
@@ -35,7 +35,7 @@ Tippe unten in der Liste auf **Warnung hinzufügen**. Eine neue Warnung namens *
 
 Wenn du eine Variante einer vorhandenen Warnung bauen willst, tippe auf ihr **⋯**-Menü und wähle **Duplizieren**. Die Kopie erscheint direkt unter dem Original, übernimmt Bedingung, Aktionen und den Ein-/Aus-Zustand und wird nach der Warnung benannt, aus der sie stammt: Die Kopie von **Beginn des Levels** heißt **Beginn des Levels Kopie**, die nächste **Beginn des Levels Kopie 2**.
 
-Jedes Ereignis gehört zu einer Warnung, der ersten in der Liste, die es hat. Die Kopie erscheint deshalb als **Benutzerdefiniert** und wird zusammen mit dem Original abgespielt. Soll sie zu einem anderen Moment kommen, öffne sie und wähle ein anderes Ereignis, ein anderes Level oder eine andere Minutenzahl.
+Die Kopie hat dasselbe Ereignis wie das Original und wird direkt danach abgespielt. In der Warnungsliste behält sie ihren eigenen Namen, damit du die beiden auseinanderhalten kannst, und die Kopie einer levelspezifischen Warnung steht unter demselben Level, unter dem Original. Ziehst du die Kopie über das Original, zeigt die Kopie stattdessen das Ereignis und das Original seinen eigenen Namen, mit einer Nummer dahinter, falls er sonst gleich lauten würde, etwa **Turnier pausiert 2**. Soll sie zu einem anderen Moment kommen, öffne sie und wähle ein anderes Ereignis, ein anderes Level oder eine andere Minutenzahl: Dann ändert sich die Kopie selbst, wie eine neue Warnung.
 
 Aktionen haben im Detailbildschirm einer Warnung dasselbe Menü. So lässt sich eine Sprachausgabe-Zeile duplizieren und umformulieren, statt sie neu zu bauen.
 
@@ -75,11 +75,11 @@ Ein paar Dinge dazu:
 - **Verbleibende Spieler** wird einmal abgespielt, wenn die Anzahl während des Spiels die Zahl erreicht, auch wenn ein doppelter Knockout sie überspringt. Zu Beginn kommt sie nicht, wenn weniger Spieler eingekauft haben, und sie kommt erneut, wenn ein Re-Entry die Anzahl wieder über die Zahl hebt und sie danach wieder fällt.
 - **Minuten** und **Spieler** werden gespeichert, wenn du das Feld verlässt oder die Eingabetaste drückst.
 
-#### Eine Warnung pro Ereignis
+#### Das Ereignis einer Warnung ändern
 
-Jedes Ereignis hat eine Warnung. Wählst du in einer Warnung, die ihr Ereignis schon hatte, ein anderes Ereignis, Level oder eine andere Pause, wandert sie deshalb nicht dorthin: Der Editor öffnet die Warnung, die dort abgespielt wird, oder fragt, falls es keine gibt, ob er eine mit den Aktionen dieser Warnung erstellen soll. Änderst du die Minuten oder Spieler auf eine Zahl, die eine andere Warnung schon hat, fragt er, ob er stattdessen diese öffnen soll.
+Wählst du in einer Warnung, die beim Öffnen schon ihr Ereignis hatte, ein anderes Ereignis, Level oder eine andere Pause, wandert sie nicht dorthin: Der Editor öffnet die Warnung, die dort abgespielt wird, oder fragt, falls es keine gibt, ob er eine mit den Aktionen dieser Warnung erstellen soll. Änderst du die Minuten oder Spieler, ändert sich die Warnung selbst, auch auf eine Zahl, die eine andere Warnung schon hat. Dann werden beide abgespielt.
 
-Eine neue Warnung, oder eine, die beim Öffnen benutzerdefiniert war, ändert sich dagegen mit jeder Wahl, damit du sie anpassen kannst, bis sie stimmt. Ein Ereignis, das schon vergeben ist, beginnt bei seiner ersten freien Wahl: Bei einer neuen Warnung beginnt **Beginn des Levels** bei **Beginn von Level 1**, denn der Beginn jedes Levels gehört der eingebauten Warnung **Beginn des Levels**. Ein Ereignis ohne freie Wahl, etwa **Turnier pausiert**, öffnet die Warnung, die es hat, und schaltet sie ein, und eine neue Warnung ohne Aktionen verschwindet.
+Eine neue Warnung, eine Kopie oder eine, die beim Öffnen benutzerdefiniert war, ändert sich dagegen mit jeder Wahl, damit du sie anpassen kannst, bis sie stimmt. Ein Ereignis, das schon vergeben ist, beginnt bei seiner ersten freien Wahl: Bei einer neuen Warnung beginnt **Beginn des Levels** bei **Beginn von Level 1**, denn der Beginn jedes Levels gehört der eingebauten Warnung **Beginn des Levels**. Ist keine Wahl frei, etwa bei **Turnier pausiert**, das die eingebaute Warnung schon hat, oder wählst du ein Level, das zu diesem Moment schon eine Warnung hat, übernimmt die Warnung es trotzdem, und beide werden nacheinander abgespielt.
 
 #### Benutzerdefiniert
 
@@ -87,7 +87,7 @@ Wähle **Benutzerdefiniert**, um die Bedingung selbst zu schreiben. Dann erschei
 
 ### Titel
 
-Nur eine benutzerdefinierte Warnung hat einen, denn jede andere trägt ihr Ereignis als Titel. Er muss sich von Namen und Titel jeder anderen Warnung unterscheiden.
+Nur eine benutzerdefinierte Warnung hat einen, denn jede andere trägt ihr Ereignis als Titel, eine Kopie ihren eigenen Namen. Er muss sich von Namen und Titel jeder anderen Warnung unterscheiden.
 
 ### Bedingung
 
@@ -164,7 +164,7 @@ Auf einem Level mit eigener Warnung kommt auch die Warnung, die in diesem Moment
 
 Levelspezifische Warnungen folgen ihrem Level. Löschst du ein Level, ziehst es an eine andere Stelle, fügst eins mit **Davor hinzufügen** oder **Danach hinzufügen** ein oder schaltest ein Level zwischen Blind-Level und Pause um, bleibt jede levelspezifische Warnung bei ihrem Level und bekommt ihren neuen Namen: Wird Level 1 gelöscht, wird aus **Beginn von Level 3** dann **Beginn von Level 2**.
 
-Eine levelspezifische Warnung, deren Level gelöscht oder zum Vorspiel-Level wird, wird ausgeschaltet und behält ihre Nummer, damit sie nie auf dem falschen Level kommt. Rückt eine andere Warnung auf dasselbe Level und denselben Moment, wandert die alte als benutzerdefiniert ans Ende der Warnungsliste, mit einer Nummer hinter ihrem Namen (**Beginn von Level 3 2**), damit du sie löschen oder weiterverwenden kannst.
+Eine levelspezifische Warnung, deren Level gelöscht oder zum Vorspiel-Level wird, wird ausgeschaltet und behält ihre Nummer, damit sie nie auf dem falschen Level kommt. Rückt eine andere Warnung auf dasselbe Level und denselben Moment, steht die alte ausgeschaltet darunter, mit einer Nummer hinter ihrem Namen (**Beginn von Level 3 2**), damit du sie löschen oder weiterverwenden kannst.
 
 Ersetzt du die ganze Struktur, bleiben die levelspezifischen Warnungen bei ihren Nummern: beim Generieren der Blinds, beim Importieren einer Struktur und bei **Alle Level löschen**.
 
