@@ -107,7 +107,7 @@ Two things it still can't judge. A comparison written with `was(...)` directly, 
 
 ### Don’t play when a level-specific alert plays
 
-Alerts in the Alerts list have this switch below **Event**, and a level-specific alert has a hint in its place. See [Instead of the usual alert](#instead-of-the-usual-alert).
+Alerts in the Alerts list have this switch below **Event**, and a level-specific alert has a hint in its place. It's on in the built-in alerts for the start and end of every level and break. See [Instead of the usual alert](#instead-of-the-usual-alert).
 
 ## Firing once instead of every second
 
@@ -154,11 +154,11 @@ In the Blinds list, a bell after a level's description shows that it has a level
 
 ### Instead of the usual alert
 
-At a level with its own alert, the alert that plays at that moment of every level plays too: **Level start** announces the blinds, then the level's alert plays. To hear only the level's alert, open **Level start** and turn on **Don’t play when a level-specific alert plays**. It's then skipped in any second where a level-specific alert plays, so every level with its own start alert plays that instead, and the other levels still announce their blinds.
+At a level with its own alert, the level's alert plays instead of the built-in alert for that moment of every level: a level's own start alert replaces the blinds announcement from **Level start**, and the other levels still announce their blinds. That's because **Level start**, **Ante changed**, **Level near end**, **Break start**, and **Break near end** come with **Don’t play when a level-specific alert plays** on, which skips them in any second where a level-specific alert plays. To hear both, open the built-in and turn the switch off: it then plays first, then the level's alert. Your own alerts in the Alerts list have it off until you turn it on.
 
 - **Only level-specific alerts count.** A knockout in the same second silences nothing.
-- **It works by moment, not by level.** With it on, a welcome at Level 1 replaces the blinds announcement there too. To hear both, add the blinds announcement to the welcome alert, which also lets you choose their order.
-- **Level-specific alerts don't have the switch.** Their detail screen has a hint in its place, naming the alert that also plays at that moment.
+- **It works by moment, not by level.** A welcome at Level 1 replaces the blinds announcement there too. To hear both, add the blinds announcement to the welcome alert, which also lets you choose their order, or turn the switch off in **Level start**.
+- **Level-specific alerts don't have the switch.** Their detail screen has a hint in its place, naming the alert at that moment of every level and saying whether it plays too.
 
 ### When levels change
 
@@ -169,7 +169,7 @@ A level-specific alert whose level is deleted, or becomes a pregame level, is tu
 Replacing the whole structure leaves level-specific alerts on their numbers: generating the blinds, importing a structure, or clearing all levels.
 
 :::note
-Older versions of the app play level-specific alerts, but list them with the other alerts and don't move them when levels change. They also ignore **Don’t play when a level-specific alert plays**, and saving the tournament on one turns the switch off on every device, so keep every device that runs the tournament up to date.
+Older versions of the app play level-specific alerts, but list them with the other alerts and don't move them when levels change. They also ignore **Don’t play when a level-specific alert plays** and play both, and saving the tournament on one can undo a change you made to the switch, so keep every device that runs the tournament up to date.
 :::
 
 ## Actions

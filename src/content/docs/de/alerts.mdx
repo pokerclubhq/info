@@ -107,7 +107,7 @@ Auch die **Vorschau** prüft die Bedingung nicht: Sie spielt die Aktionen der Wa
 
 ### Nicht abspielen, wenn eine levelspezifische Warnung abgespielt wird
 
-Warnungen in der Warnungsliste haben diesen Schalter unter **Ereignis**, eine levelspezifische Warnung hat an seiner Stelle einen Hinweis. Siehe [Statt der üblichen Warnung](#statt-der-üblichen-warnung).
+Warnungen in der Warnungsliste haben diesen Schalter unter **Ereignis**, eine levelspezifische Warnung hat an seiner Stelle einen Hinweis. In den eingebauten Warnungen für Beginn und Ende jedes Levels und jeder Pause ist er an. Siehe [Statt der üblichen Warnung](#statt-der-üblichen-warnung).
 
 ## Einmal auslösen statt jede Sekunde
 
@@ -154,11 +154,11 @@ In der Blind-Liste zeigt eine Glocke hinter der Beschreibung eines Levels, dass 
 
 ### Statt der üblichen Warnung
 
-Auf einem Level mit eigener Warnung kommt auch die Warnung, die in diesem Moment jedes Levels abgespielt wird: **Beginn des Levels** sagt die Blinds an, danach kommt die Warnung des Levels. Willst du nur die Warnung des Levels hören, öffne **Beginn des Levels** und schalte **Nicht abspielen, wenn eine levelspezifische Warnung abgespielt wird** ein. Sie wird dann in jeder Sekunde übersprungen, in der eine levelspezifische Warnung abgespielt wird. Jedes Level mit eigener Warnung zu seinem Beginn spielt also diese, und die anderen Level sagen weiter ihre Blinds an.
+Auf einem Level mit eigener Warnung kommt die Warnung des Levels statt der eingebauten Warnung für diesen Moment jedes Levels: Die eigene Warnung zum Beginn eines Levels ersetzt dort die Blinds-Ansage von **Beginn des Levels**, und die anderen Level sagen weiter ihre Blinds an. Denn bei **Beginn des Levels**, **Der Ante wurde geändert**, **Nahe dem Ende des Levels**, **Beginn der Pause** und **Nahe dem Ende der Pause** ist **Nicht abspielen, wenn eine levelspezifische Warnung abgespielt wird** von Anfang an eingeschaltet, sodass sie in jeder Sekunde übersprungen werden, in der eine levelspezifische Warnung abgespielt wird. Willst du beide hören, öffne die eingebaute Warnung und schalte ihn dort aus: Dann kommt sie zuerst, danach die Warnung des Levels. Deine eigenen Warnungen in der Warnungsliste haben ihn aus, bis du ihn einschaltest.
 
 - **Nur levelspezifische Warnungen zählen.** Ein Knockout in derselben Sekunde bringt nichts zum Schweigen.
-- **Es gilt pro Moment, nicht pro Level.** Ist der Schalter an, ersetzt auch eine Begrüßung auf Level 1 dort die Blinds-Ansage. Willst du beides hören, nimm die Blinds-Ansage in die Begrüßung auf. So bestimmst du auch ihre Reihenfolge.
-- **Levelspezifische Warnungen haben den Schalter nicht.** Ihr Detailbildschirm zeigt an seiner Stelle einen Hinweis, der die Warnung nennt, die im selben Moment kommt.
+- **Es gilt pro Moment, nicht pro Level.** Auch eine Begrüßung auf Level 1 ersetzt dort die Blinds-Ansage. Willst du beides hören, nimm die Blinds-Ansage in die Begrüßung auf. So bestimmst du auch ihre Reihenfolge. Oder schalte den Schalter in **Beginn des Levels** aus.
+- **Levelspezifische Warnungen haben den Schalter nicht.** Ihr Detailbildschirm zeigt an seiner Stelle einen Hinweis, der die Warnung für diesen Moment jedes Levels nennt und sagt, ob sie auch kommt.
 
 ### Wenn sich Level ändern
 
@@ -169,7 +169,7 @@ Eine levelspezifische Warnung, deren Level gelöscht oder zum Vorspiel-Level wir
 Ersetzt du die ganze Struktur, bleiben die levelspezifischen Warnungen bei ihren Nummern: beim Generieren der Blinds, beim Importieren einer Struktur und bei **Alle Level löschen**.
 
 :::note
-Ältere Versionen der App spielen levelspezifische Warnungen ab, listen sie aber zusammen mit den anderen Warnungen und verschieben sie nicht, wenn sich Level ändern. Außerdem ignorieren sie **Nicht abspielen, wenn eine levelspezifische Warnung abgespielt wird**, und wenn eine davon das Turnier speichert, ist der Schalter auf jedem Gerät wieder aus. Halte deshalb jedes Gerät, auf dem das Turnier läuft, auf dem neuesten Stand.
+Ältere Versionen der App spielen levelspezifische Warnungen ab, listen sie aber zusammen mit den anderen Warnungen und verschieben sie nicht, wenn sich Level ändern. Außerdem ignorieren sie **Nicht abspielen, wenn eine levelspezifische Warnung abgespielt wird** und spielen beide ab, und wenn eine davon das Turnier speichert, kann sie eine Änderung am Schalter rückgängig machen. Halte deshalb jedes Gerät, auf dem das Turnier läuft, auf dem neuesten Stand.
 :::
 
 ## Aktionen
