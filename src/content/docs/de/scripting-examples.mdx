@@ -229,7 +229,7 @@ currentPlayerCount < was(currentPlayerCount)
 (changed(levelIndex) || becameTrue(isInGame)) && currentLevel.isBlindLevel && currentLevel.bigBlind > 0
 ```
 
-Das ist die eingebaute Warnung **Beginn des Levels**, und das schreibt das Ereignis **Beginn des Levels** für jedes Level. Die erste Hälfte ist der Levelwechsel, die zweite der Beginn des Spiels — auch das ist eine Änderung der Blinds, nämlich von nichts auf die Startblinds. Diese Hälfte ist es, die die Blinds in einer Struktur ohne Vorlauflevel ansagt: Dort startet der Timer *auf* dem ersten Blind-Level und wechselt somit nie darauf. Für ein einzelnes Level schreibt das Ereignis `blindLevelNumber == 3` statt `currentLevel.bigBlind > 0`.
+Das ist die eingebaute Warnung **Beginn des Levels**, und das schreibt das Ereignis **Beginn des Levels** für jedes Level. Die erste Hälfte ist der Levelwechsel, die zweite der Beginn des Spiels — auch das ist eine Änderung der Blinds, nämlich von nichts auf die Startblinds. Diese Hälfte ist es, die die Blinds in einer Struktur ohne Vorphase-Level ansagt: Dort startet der Timer *auf* dem ersten Blind-Level und wechselt somit nie darauf. Für ein einzelnes Level schreibt das Ereignis `blindLevelNumber == 3` statt `currentLevel.bigBlind > 0`.
 
 Mit diesem TTS-Text:
 
