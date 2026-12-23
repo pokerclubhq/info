@@ -118,6 +118,8 @@ Den Wert eines Chips mit einem `s` dahinter zu schreiben, ist das, was ihn als C
 | `hasHighHand` | Wurde eine beste Hand erfasst? |
 | `highHand` | Die Hand, als Zahl, die du mit `pokerHandToCards` entschlüsselst |
 | `highHandPlayer` | Der [Spieler](#spieler), der sie hatte |
+| `highHands` | Die drei besten Hände, beste zuerst, jede eine Zahl wie `highHand`. Weniger, wenn weniger erfasst sind |
+| `highHandPlayers` | Die [Spieler](#spieler), die sie hatten, in derselben Reihenfolge: `highHandPlayers[0]` hatte `highHands[0]` |
 
 Das Entschlüsseln geht in zwei Schritten: erst die Zahl in Karten verwandeln, dann die Karten nach dem fragen, was du willst.
 
@@ -134,6 +136,14 @@ Das Entschlüsseln geht in zwei Schritten: erst die Zahl in Karten verwandeln, d
 ```
 
 `pokerCardsToHandName` liefert den Namen in der Sprache der App, zum Beispiel `Zwei Paare`. Ein Skript, das auf eine bestimmte Hand prüft, nimmt deshalb `pokerCardsToHandType`, das nie übersetzt wird: `highCard`, `onePair`, `twoPair`, `threeOfAKind`, `straight`, `flush`, `fullHouse`, `fourOfAKind`, `straightFlush` oder `royalFlush`. Genauso entschlüsselst du jede Hand in einem [Protokolleintrag](#protokoll-und-protokolleinträge) für Spieler-Hände.
+
+Listen zählen ab 0, das hier zeigt also die zweitbeste Hand und wer sie hatte:
+
+```
+{{ try { highHandPlayers[1].shortName + " — " + highHands[1].pokerHandToCards.pokerCardsToHandName } else { "" } }}
+```
+
+Durch das `try` bleibt die Zeile leer, bis es zwei Hände gibt, und ebenso in älteren Versionen der App, die `highHands` und `highHandPlayers` nicht kennen. Siehe [Ausweichen mit try](/info/de/scripting-language/#ausweichen-mit-try). Eine Hand, die mehrmals vorkam, zählt jedes Mal, ein Spieler kann also mehrfach in `highHandPlayers` stehen. Sind zwei Hände gleich, steht die zuerst erfasste vorn.
 
 ## Chip Leader
 
@@ -202,6 +212,7 @@ Auch alles vom Bildschirm [Turnier einrichten](/info/de/setup/) lässt sich lese
 | `totalWinnings` | Gewinn plus Kopfgeld-Gewinne, inklusive eines noch gehaltenen Kopfgeld-Chips |
 | `currentChips` | Zuletzt gemeldeter Stapel, oder 0 |
 | `currentChipsDt` | Wann er gemeldet wurde |
+| `highHands` | Die drei besten erfassten Hände des Spielers, beste zuerst, entschlüsselt wie die [beste Hand](#beste-hand). Leer, wenn es keine gibt |
 | `totalChips` | Chips aus Buy-in, Addons und Rebuys |
 | `totalPaid` | Eingezahltes Geld |
 | `totalEliminated` | Ausgeschaltete Spieler — ein Bruchteil, wenn ein Pot geteilt wurde |

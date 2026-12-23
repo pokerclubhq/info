@@ -114,6 +114,8 @@ Writing a chip's value with an `s` after it is what draws it as a chip rather th
 | `hasHighHand` | Has a high hand been recorded? |
 | `highHand` | The hand, as a number you decode with `pokerHandToCards` |
 | `highHandPlayer` | The [player](#player) who made it |
+| `highHands` | The three best hands, best first, each a number like `highHand`. Fewer if fewer have been recorded |
+| `highHandPlayers` | The [players](#player) who made them, in the same order: `highHandPlayers[0]` made `highHands[0]` |
 
 Decoding takes two steps — turn the number into cards, then ask the cards for what you want:
 
@@ -130,6 +132,14 @@ Decoding takes two steps — turn the number into cards, then ask the cards for 
 ```
 
 `pokerCardsToHandName` gives the name in the app's language, so a script that checks for a kind of hand should use `pokerCardsToHandType`, which is never translated: `highCard`, `onePair`, `twoPair`, `threeOfAKind`, `straight`, `flush`, `fullHouse`, `fourOfAKind`, `straightFlush` or `royalFlush`. Each hand in a Player hands [log entry](#log-and-log-entries) decodes the same way.
+
+Lists count from 0, so this shows the second-best hand and who made it:
+
+```
+{{ try { highHandPlayers[1].shortName + " — " + highHands[1].pokerHandToCards.pokerCardsToHandName } else { "" } }}
+```
+
+The `try` leaves the line empty until there are two hands, and in older versions of the app, which don't have `highHands` or `highHandPlayers`. See [Falling back with try](/info/scripting-language/#falling-back-with-try). A hand made more than once counts each time, so a player can be in `highHandPlayers` more than once. If two hands are equal, the one recorded first comes first.
 
 ## Chip leaders
 
@@ -198,6 +208,7 @@ Everything on the [Setup](/info/setup/) screen is readable too. The most useful:
 | `totalWinnings` | Prize plus bounty winnings, including a bounty chip still held |
 | `currentChips` | Latest reported stack, or 0 |
 | `currentChipsDt` | When it was reported |
+| `highHands` | Their three best recorded hands, best first, decoded like the [high hand](#high-hand). Empty if they have none |
 | `totalChips` | Chips received from buy-in, addons, and rebuys |
 | `totalPaid` | Money paid in |
 | `totalEliminated` | Players knocked out — a fraction when a pot was split |
