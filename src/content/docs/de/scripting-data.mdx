@@ -22,6 +22,7 @@ Die Namen in dieser Tabelle schreibst du genau so, wie sie hier stehen, auch wen
 | `secondsUntilNextBreak` | Sekunden bis zur nächsten Pause, oder 0, wenn keine geplant ist |
 | `rebuysOpen` | Läuft die [Rebuy-Phase](/info/de/setup/#buy-in-und-funktionen) noch? Immer wahr, wenn kein Endlevel gesetzt ist |
 | `secondsUntilRebuysEnd` | Sekunden bis sie schließt, oder 0, wenn sie geschlossen oder nie begrenzt war |
+| `secondsUntilStart` | Sekunden bis zum Beginn des ersten Blind-Levels, alle Vorphasen-Level mitgezählt, oder 0 außerhalb der Vorphase. Ältere Versionen der App kennen den Wert nicht |
 | `currentLevel` | Das aktuelle [Level](#level). Seine `ante` ist 0, solange Antes ausgeschaltet sind (`anteType` ist 0) |
 | `nextLevel` | Das nächste Level, oder nichts, wenn dies das letzte ist. Seine `ante` ist 0, solange Antes ausgeschaltet sind |
 | `levels` | Jedes Level der Struktur, jedes mit seiner gespeicherten `ante`, auch wenn Antes ausgeschaltet sind |

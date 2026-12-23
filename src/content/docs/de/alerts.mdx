@@ -25,7 +25,7 @@ Jedes Turnier startet mit einem Satz eingebauter Warnungen für Blind- und Ante-
 
 Warnungen laufen in der Reihenfolge ab, in der sie in der Liste stehen. Zieh sie, um diese Reihenfolge zu ändern. Die Position entscheidet nicht, ob eine Warnung auslöst, nur wann sie zu hören ist.
 
-Unter der Liste öffnet die Zeile **Levelspezifische Warnungen**, mit ihrer Anzahl, die Warnungen, die nur auf einem einzigen Blind-Level oder in einer einzigen Pause abgespielt werden. Siehe [Levelspezifische Warnungen](#levelspezifische-warnungen).
+Unter der Liste öffnet die Zeile **Levelspezifische Warnungen**, mit ihrer Anzahl, die Warnungen, die nur auf einem einzigen Blind-Level, in einer einzigen Pause oder auf einem einzigen Vorphasen-Level abgespielt werden. Siehe [Levelspezifische Warnungen](#levelspezifische-warnungen).
 
 ## Eine Warnung hinzufügen
 
@@ -53,8 +53,8 @@ Wann die Warnung abgespielt wird. Wähle ein Ereignis, darunter erscheinen nur d
 | **Nahe dem Ende des Levels** | Eine Anzahl Minuten, bevor ein Blind-Level endet | **Level**, **Minuten** |
 | **Beginn der Pause** | Wenn eine Pause beginnt | **Pause** |
 | **Nahe dem Ende der Pause** | Eine Anzahl Minuten, bevor eine Pause endet | **Pause**, **Minuten** |
-| **Das Turnier beginnt bald** | Wenn der Timer in der Vorphase gestartet wird und davon noch mehr als 100 Sekunden übrig sind | |
-| **Nahe dem Ende der Vorphase** | Eine Anzahl Minuten, bevor die Vorphase endet | **Minuten** |
+| **Beginn der Vorphase** | Wenn ein Vorphasen-Level beginnt, auch das erste, wenn du den Timer startest | **Level** |
+| **Nahe dem Ende der Vorphase** | Eine Anzahl Minuten, bevor die Vorphase endet | **Level**, **Minuten** |
 | **Beginn des Turniers** | Wenn das Spiel beginnt | |
 | **Nahe dem Ende der Rebuys** | Eine Anzahl Minuten, bevor die Rebuys enden | **Minuten** |
 | **Verbleibende Spieler** | Wenn Knockouts das Feld auf eine Anzahl Spieler bringen | **Spieler** |
@@ -64,14 +64,15 @@ Wann die Warnung abgespielt wird. Wähle ein Ereignis, darunter erscheinen nur d
 | **Hand-Timer Ende** | Wenn der Hand-Timer abläuft | |
 | **Benutzerdefiniert** | Wann immer eine Bedingung, die du schreibst, es sagt | |
 
-**Level** bietet **Jedes Level** oder ein einzelnes Blind-Level, angezeigt mit seinen Blinds (**Level 3 · 100/200**), und **Pause** bietet **Jede Pause** oder eine einzelne Pause. Pausen werden unter den Pausen nummeriert, so wie die [Blind-Liste](/info/de/blinds/#die-blind-liste-ansehen) sie zeigt, **Pause 2** ist also die zweite Pause. Eine Warnung für ein einzelnes Level oder eine einzelne Pause ist eine [levelspezifische Warnung](#levelspezifische-warnungen).
+**Level** bietet **Jedes Level** oder ein einzelnes Blind-Level, angezeigt mit seinen Blinds (**Level 3 · 100/200**), und **Pause** bietet **Jede Pause** oder eine einzelne Pause. Pausen werden unter den Pausen nummeriert, so wie die [Blind-Liste](/info/de/blinds/#die-blind-liste-ansehen) sie zeigt, **Pause 2** ist also die zweite Pause. Bei den beiden Ereignissen der Vorphase bietet **Level** **Jedes Vorphasen-Level** oder ein einzelnes Vorphasen-Level. Eine Warnung für ein einzelnes Level, eine einzelne Pause oder ein einzelnes Vorphasen-Level ist eine [levelspezifische Warnung](#levelspezifische-warnungen).
 
-Eine Warnung trägt ihr Ereignis als Titel: **Beginn des Levels**, **Beginn von Level 3**, **Nahe dem Ende der Pause (5 Min.)**, **9 Spieler übrig**. Bei der 1-Minuten-Warnung eines Levels oder einer Pause fehlen die Minuten.
+Eine Warnung trägt ihr Ereignis als Titel: **Beginn des Levels**, **Beginn von Level 3**, **Nahe dem Ende der Pause (5 Min.)**, **9 Spieler übrig**. Bei der 1-Minuten-Warnung eines Levels, einer Pause oder der Vorphase fehlen die Minuten. Eine Warnung für ein einzelnes Vorphasen-Level trägt immer dessen Nummer, etwa **Beginn von Vorphase 1**, auch wenn es nur eines gibt. So unterscheidet sie sich von der eingebauten Warnung **Beginn der Vorphase**.
 
 Ein paar Dinge dazu:
 
 - **Ein Countdown braucht ein ausreichend langes Level.** Ein Level, das nicht länger ist als die Minuten der Warnung, steckt schon bei seinem Beginn mitten darin, die Warnung kann dort also nicht kommen. Gilt das für jedes Level, in dem sie herunterzählt, steht das in einer Zeile unter dem Feld.
-- **Nahe dem Ende der Vorphase** zählt bis zum Ende jedes Vorphasen-Levels herunter, eine Struktur mit zwei Vorphasen-Leveln hört sie also zweimal.
+- **Beginn der Vorphase** wird einmal abgespielt, wenn ein Vorphasen-Level beginnt. Das erste beginnt, wenn du den Timer in seinen ersten 10 Sekunden startest. Hältst du ihn später an und startest ihn wieder, kommt die Warnung also nicht noch einmal. Verkürzt du dieses Level mit **Timer anpassen**, bevor du den Timer startest, wird sie nicht abgespielt.
+- **Jedes Vorphasen-Level** zählt die Vorphase als Ganzes. **Nahe dem Ende der Vorphase** kommt einmal, vor dem ersten Blind-Level, egal wie viele Vorphasen-Level es gibt, und **Beginn der Vorphase** bleibt stumm, wenn von der Vorphase noch 100 Sekunden oder weniger übrig sind. Eine Warnung für ein einzelnes Vorphasen-Level richtet sich nur nach diesem Level: Sein Beginn wird angesagt, egal wie wenig Zeit bleibt, und die Warnung vor dem Ende zählt bis zum Ende dieses Levels herunter.
 - **Verbleibende Spieler** wird einmal abgespielt, wenn die Anzahl während des Spiels die Zahl erreicht, auch wenn ein doppelter Knockout sie überspringt. Zu Beginn kommt sie nicht, wenn weniger Spieler eingekauft haben, und sie kommt erneut, wenn ein Re-Entry die Anzahl wieder über die Zahl hebt und sie danach wieder fällt.
 - **Minuten** und **Spieler** werden gespeichert, wenn du das Feld verlässt oder die Eingabetaste drückst.
 
@@ -107,7 +108,7 @@ Auch die **Vorschau** prüft die Bedingung nicht: Sie spielt die Aktionen der Wa
 
 ### Nicht abspielen, wenn eine levelspezifische Warnung abgespielt wird
 
-Warnungen in der Warnungsliste haben diesen Schalter unter **Ereignis**, eine levelspezifische Warnung hat an seiner Stelle einen Hinweis. In den eingebauten Warnungen für Beginn und Ende jedes Levels und jeder Pause ist er an. Siehe [Statt der üblichen Warnung](#statt-der-üblichen-warnung).
+Warnungen in der Warnungsliste haben diesen Schalter unter **Ereignis**, eine levelspezifische Warnung hat an seiner Stelle einen Hinweis. In den eingebauten Warnungen für Beginn und Ende der Vorphase, jedes Levels und jeder Pause ist er an. Siehe [Statt der üblichen Warnung](#statt-der-üblichen-warnung).
 
 ## Einmal auslösen statt jede Sekunde
 
@@ -136,7 +137,7 @@ Weitere Bedingungen zum Kopieren, darunter der eingebaute Knockout-Auslöser, st
 
 ## Levelspezifische Warnungen
 
-Eine levelspezifische Warnung wird nur auf einem einzigen Blind-Level oder in einer einzigen Pause abgespielt: eine Begrüßung auf Level 1, eine Ansage zum Chips-Tauschen in Pause 2, ein letzter Aufruf, bevor Level 6 endet. Dafür wählst du als Ereignis **Beginn des Levels**, **Nahe dem Ende des Levels**, **Beginn der Pause** oder **Nahe dem Ende der Pause** und dann ein einzelnes Level oder eine einzelne Pause statt aller.
+Eine levelspezifische Warnung wird nur auf einem einzigen Blind-Level, in einer einzigen Pause oder auf einem einzigen Vorphasen-Level abgespielt: eine Begrüßung auf Level 1, eine Ansage zum Chips-Tauschen in Pause 2, ein letzter Aufruf, bevor Level 6 endet. Dafür wählst du als Ereignis **Beginn des Levels**, **Nahe dem Ende des Levels**, **Beginn der Pause**, **Nahe dem Ende der Pause**, **Beginn der Vorphase** oder **Nahe dem Ende der Vorphase** und dann ein einzelnes Level oder eine einzelne Pause statt aller.
 
 Levelspezifische Warnungen stehen nicht in der Warnungsliste. Tippe auf die Zeile **Levelspezifische Warnungen** darunter, dann siehst du sie unter ihren Leveln, in der Reihenfolge, in der die Struktur sie spielt. Jede zeigt nur, wann sie in ihrem Level kommt: **Beginn**, **Noch 5 Minuten**, **Noch 1 Minute**. Glocke, **⋯**-Menü und Wischen funktionieren wie in der Warnungsliste, und **Warnung hinzufügen** legt eine neue Warnung zum Einrichten an. Eine levelspezifische Warnung, deren Level es im Turnier nicht gibt, steht ganz unten und ist, solange sie eingeschaltet ist, rot markiert, denn sie wird nie abgespielt.
 
@@ -148,13 +149,13 @@ Sollen mehrere Level eine eigene Ansage bekommen, richte die erste ein, wähle d
 
 ### Im Level-Editor
 
-Der Editor jedes Blind-Levels und jeder Pause (tippe sie in der [Blind-Liste](/info/de/blinds/#ein-level-bearbeiten) an) endet mit einem Abschnitt wie **Warnungen für Level 3** oder **Warnungen für Pause 1**, der die Warnungen dieses Levels auflistet. **Warnung hinzufügen** startet dort eine neue Warnung auf diesem Level: bei seinem Beginn, oder wenn der schon eine Warnung hat, 1 Minute vor seinem Ende, dann 2 und so weiter. Die Vorphase hat keine levelspezifischen Warnungen.
+Der Editor jedes Levels (tippe es in der [Blind-Liste](/info/de/blinds/#ein-level-bearbeiten) an) endet mit einem Abschnitt wie **Warnungen für Level 3**, **Warnungen für Pause 1** oder **Warnungen für die Vorphase**, der die Warnungen dieses Levels auflistet. **Warnung hinzufügen** startet dort eine neue Warnung auf diesem Level: bei seinem Beginn, oder wenn der schon eine Warnung hat, 1 Minute vor seinem Ende, dann 2 und so weiter.
 
 In der Blind-Liste zeigt eine Glocke hinter der Beschreibung eines Levels, dass es eine eingeschaltete levelspezifische Warnung hat.
 
 ### Statt der üblichen Warnung
 
-Auf einem Level mit eigener Warnung kommt die Warnung des Levels statt der eingebauten Warnung für diesen Moment jedes Levels: Die eigene Warnung zum Beginn eines Levels ersetzt dort die Blinds-Ansage von **Beginn des Levels**, und die anderen Level sagen weiter ihre Blinds an. Denn bei **Beginn des Levels**, **Der Ante wurde geändert**, **Nahe dem Ende des Levels**, **Beginn der Pause** und **Nahe dem Ende der Pause** ist **Nicht abspielen, wenn eine levelspezifische Warnung abgespielt wird** von Anfang an eingeschaltet, sodass sie in jeder Sekunde übersprungen werden, in der eine levelspezifische Warnung abgespielt wird. Willst du beide hören, öffne die eingebaute Warnung und schalte ihn dort aus: Dann kommt sie zuerst, danach die Warnung des Levels. Deine eigenen Warnungen in der Warnungsliste haben ihn aus, bis du ihn einschaltest.
+Auf einem Level mit eigener Warnung kommt die Warnung des Levels statt der eingebauten Warnung für diesen Moment jedes Levels: Die eigene Warnung zum Beginn eines Levels ersetzt dort die Blinds-Ansage von **Beginn des Levels**, und die anderen Level sagen weiter ihre Blinds an. Denn bei **Beginn der Vorphase**, **Nahe dem Ende der Vorphase**, **Beginn des Levels**, **Der Ante wurde geändert**, **Nahe dem Ende des Levels**, **Beginn der Pause** und **Nahe dem Ende der Pause** ist **Nicht abspielen, wenn eine levelspezifische Warnung abgespielt wird** von Anfang an eingeschaltet, sodass sie in jeder Sekunde übersprungen werden, in der eine levelspezifische Warnung abgespielt wird. Willst du beide hören, öffne die eingebaute Warnung und schalte ihn dort aus: Dann kommt sie zuerst, danach die Warnung des Levels. Deine eigenen Warnungen in der Warnungsliste haben ihn aus, bis du ihn einschaltest.
 
 - **Nur levelspezifische Warnungen zählen.** Ein Knockout in derselben Sekunde bringt nichts zum Schweigen.
 - **Es gilt pro Moment, nicht pro Level.** Auch eine Begrüßung auf Level 1 ersetzt dort die Blinds-Ansage. Willst du beides hören, nimm die Blinds-Ansage in die Begrüßung auf. So bestimmst du auch ihre Reihenfolge. Oder schalte den Schalter in **Beginn des Levels** aus.
@@ -164,12 +165,14 @@ Auf einem Level mit eigener Warnung kommt die Warnung des Levels statt der einge
 
 Levelspezifische Warnungen folgen ihrem Level. Löschst du ein Level, ziehst es an eine andere Stelle, fügst eins mit **Davor hinzufügen** oder **Danach hinzufügen** ein oder schaltest ein Level zwischen Blind-Level und Pause um, bleibt jede levelspezifische Warnung bei ihrem Level und bekommt ihren neuen Namen: Wird Level 1 gelöscht, wird aus **Beginn von Level 3** dann **Beginn von Level 2**.
 
-Eine levelspezifische Warnung, deren Level gelöscht oder zum Vorphasen-Level wird, wird ausgeschaltet und behält ihre Nummer, damit sie nie auf dem falschen Level kommt. Rückt eine andere Warnung auf dasselbe Level und denselben Moment, steht die alte ausgeschaltet darunter, mit einer Nummer hinter ihrem Namen (**Beginn von Level 3 2**), damit du sie löschen oder weiterverwenden kannst.
+Eine Warnung bleibt auch bei einem Level, das seine Art wechselt. Eine Pause, die du vor das erste Blind-Level ziehst, wird zum Vorphasen-Level, aus **Beginn von Pause 1** wird also **Beginn von Vorphase 1**. Ziehst du die Pause zurück, ändert sich auch die Warnung zurück.
+
+Eine levelspezifische Warnung, deren Level gelöscht wird, wird ausgeschaltet und behält ihre Nummer, damit sie nie auf dem falschen Level kommt. Rückt eine andere Warnung auf dasselbe Level und denselben Moment, steht die alte ausgeschaltet darunter, mit einer Nummer hinter ihrem Namen (**Beginn von Level 3 2**), damit du sie löschen oder weiterverwenden kannst.
 
 Ersetzt du die ganze Struktur, bleiben die levelspezifischen Warnungen bei ihren Nummern: beim Generieren der Blinds, beim Importieren einer Struktur und bei **Alle Level löschen**.
 
 :::note
-Ältere Versionen der App spielen levelspezifische Warnungen ab, listen sie aber zusammen mit den anderen Warnungen und verschieben sie nicht, wenn sich Level ändern. Außerdem ignorieren sie **Nicht abspielen, wenn eine levelspezifische Warnung abgespielt wird** und spielen beide ab, und wenn eine davon das Turnier speichert, kann sie eine Änderung am Schalter rückgängig machen. Halte deshalb jedes Gerät, auf dem das Turnier läuft, auf dem neuesten Stand.
+Ältere Versionen der App spielen levelspezifische Warnungen ab, listen sie aber zusammen mit den anderen Warnungen und verschieben sie nicht, wenn sich Level ändern. Außerdem ignorieren sie **Nicht abspielen, wenn eine levelspezifische Warnung abgespielt wird** und spielen beide ab, und wenn eine davon das Turnier speichert, kann sie eine Änderung am Schalter rückgängig machen. **Beginn der Vorphase** heißt dort **Das Turnier beginnt bald**, und die eingebaute Warnung kommt in der Vorphase jedes Mal erneut, wenn der Timer angehalten und wieder gestartet wird. Halte deshalb jedes Gerät, auf dem das Turnier läuft, auf dem neuesten Stand.
 :::
 
 ## Aktionen
@@ -286,5 +289,7 @@ Der Import **ersetzt** die gesamte Warnungsliste des aktuellen Turniers. Hat die
 ## Auf Standardwerte zurücksetzen
 
 Sobald ein Turnier angepasste Warnungen hat, erscheint in der Symbolleiste eine Schaltfläche **Auf Standardwerte zurücksetzen**. Sie ersetzt nach einer Rückfrage jede Warnung durch die eingebauten Voreinstellungen.
+
+Eine angepasste Liste übernimmt eingebaute Warnungen nicht, die in späteren Versionen der App dazukommen. Fehlt in deiner zum Beispiel **Nahe dem Ende der Vorphase**, musst du die Liste dafür nicht zurücksetzen: Tippe auf **Warnung hinzufügen**, wähle **Nahe dem Ende der Vorphase** als Ereignis und stell **Minuten** auf 1.
 
 Einzelne Warnungen lassen sich genauso zurücksetzen: Eine Warnung, die noch einen eingebauten Namen trägt, zeigt in ihrem Detailbildschirm eine eigene Schaltfläche **Auf Standardwerte zurücksetzen**, sobald du sie geändert hast.

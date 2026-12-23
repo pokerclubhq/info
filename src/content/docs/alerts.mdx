@@ -25,7 +25,7 @@ Every tournament starts with a set of built-in alerts covering blind and ante ch
 
 Alerts play in the order they appear in the list. Drag them to change that order — position doesn't decide whether an alert fires, only when it's heard.
 
-Below the list, the **Level-specific alerts** row, with how many there are, opens the alerts that play at just one blind level or break. See [Level-specific alerts](#level-specific-alerts).
+Below the list, the **Level-specific alerts** row, with how many there are, opens the alerts that play at just one blind level, break, or pregame level. See [Level-specific alerts](#level-specific-alerts).
 
 ## Adding an alert
 
@@ -53,8 +53,8 @@ When the alert plays. Choose an event, and only the choices it needs appear belo
 | **Level near end** | A number of minutes before a blind level ends | **Level**, **Minutes** |
 | **Break start** | As a break starts | **Break** |
 | **Break near end** | A number of minutes before a break ends | **Break**, **Minutes** |
-| **Tournament starts soon** | When the timer is started during the pregame, with more than 100 seconds of it left | |
-| **Pregame near end** | A number of minutes before the pregame ends | **Minutes** |
+| **Pregame start** | As a pregame level starts, including the first one when you press Play | **Level** |
+| **Pregame near end** | A number of minutes before the pregame ends | **Level**, **Minutes** |
 | **Tournament start** | As play begins | |
 | **Rebuys near end** | A number of minutes before rebuys end | **Minutes** |
 | **Players left** | When knockouts bring the field down to a number of players | **Players** |
@@ -64,14 +64,15 @@ When the alert plays. Choose an event, and only the choices it needs appear belo
 | **Hand timer end** | When the hand timer runs out | |
 | **Custom** | Whenever a condition you write says so | |
 
-**Level** offers **Every level** or one blind level, shown with its blinds (**Level 3 · 100/200**), and **Break** offers **Every break** or one break. Breaks are numbered among the breaks, as the [Blinds list](/info/blinds/#viewing-the-blind-list) shows them, so **Break 2** is the second break. An alert for one level or break is a [level-specific alert](#level-specific-alerts).
+**Level** offers **Every level** or one blind level, shown with its blinds (**Level 3 · 100/200**), and **Break** offers **Every break** or one break. Breaks are numbered among the breaks, as the [Blinds list](/info/blinds/#viewing-the-blind-list) shows them, so **Break 2** is the second break. For the two pregame events, **Level** offers **Every pregame level** or one pregame level. An alert for one level, break, or pregame level is a [level-specific alert](#level-specific-alerts).
 
-An alert is titled by its event: **Level start**, **Level 3 start**, **Break near end (5 min.)**, **9 players left**. A level's or break's 1-minute warning leaves the minutes out.
+An alert is titled by its event: **Level start**, **Level 3 start**, **Break near end (5 min.)**, **9 players left**. A level's, break's, or pregame's 1-minute warning leaves the minutes out. An alert for one pregame level always has its number, as in **Pregame 1 start**, even when there's only one, to tell it from the built-in **Pregame start**.
 
 A few things worth knowing:
 
 - **A countdown needs a long enough level.** A level no longer than the alert's minutes is already inside them as it starts, so the alert can't play there. If that's true of every level it counts down in, a line under the field says so.
-- **Pregame near end** counts down to the end of each pregame level, so a structure with two pregame levels hears it twice.
+- **Pregame start** plays once as each pregame level starts. The first one starts when you press Play within its first 10 seconds, so pausing later and pressing Play again doesn't repeat the alert. If you shorten that level with **Adjust timer** before pressing Play, the alert doesn't play.
+- **Every pregame level** counts the pregame as a whole. **Pregame near end** plays once, before the first blind level, however many pregame levels there are, and **Pregame start** stays silent with 100 seconds or less of the pregame left. An alert for one pregame level goes by that level alone: its start plays however little time is left, and its warning counts down to that level's end.
 - **Players left** plays once, as the count reaches the number during play, even when a double knockout skips past it. It doesn't play at the start when fewer players bought in, and it plays again if a re-entry takes the count back above the number and down again.
 - **Minutes** and **Players** are saved when you leave the field or press Return.
 
@@ -107,7 +108,7 @@ Two things it still can't judge. A comparison written with `was(...)` directly, 
 
 ### Don’t play when a level-specific alert plays
 
-Alerts in the Alerts list have this switch below **Event**, and a level-specific alert has a hint in its place. It's on in the built-in alerts for the start and end of every level and break. See [Instead of the usual alert](#instead-of-the-usual-alert).
+Alerts in the Alerts list have this switch below **Event**, and a level-specific alert has a hint in its place. It's on in the built-in alerts for the start and end of the pregame and of every level and break. See [Instead of the usual alert](#instead-of-the-usual-alert).
 
 ## Firing once instead of every second
 
@@ -136,7 +137,7 @@ More conditions to copy, including the built-in knockout trigger, are on the [Ex
 
 ## Level-specific alerts
 
-A level-specific alert plays at just one blind level or break: a welcome at Level 1, a color-up announcement on Break 2, a last call before level 6 ends. To make one, choose **Level start**, **Level near end**, **Break start**, or **Break near end** as the event, then one level or break instead of every one.
+A level-specific alert plays at just one blind level, break, or pregame level: a welcome at Level 1, a color-up announcement on Break 2, a last call before level 6 ends. To make one, choose **Level start**, **Level near end**, **Break start**, **Break near end**, **Pregame start**, or **Pregame near end** as the event, then one level or break instead of every one.
 
 Level-specific alerts aren't in the Alerts list. Tap the **Level-specific alerts** row below it to see them under their levels, in the order the structure plays them, each showing only when it plays in its level: **Starts**, **5 minutes left**, **1 minute left**. The bell, **⋯** menu, and swipe work as in the Alerts list, and **Add alert** adds a new alert to set up. A level-specific alert whose level isn't in the tournament is listed last and, while it's on, flagged in red, since it never plays.
 
@@ -148,13 +149,13 @@ To give several levels their own announcement, set up the first one, then choose
 
 ### In the level editor
 
-The editor of each blind level and break (tap it in the [Blinds list](/info/blinds/#editing-a-level)) ends with a section titled by its level, like **Level 3 alerts** or **Break 1 alerts**, listing that level's alerts. **Add alert** there starts a new alert at the level: at its start, or if that already has an alert, 1 minute before its end, then 2, and so on. The pregame has no level-specific alerts.
+The editor of each level (tap it in the [Blinds list](/info/blinds/#editing-a-level)) ends with a section titled by its level, like **Level 3 alerts**, **Break 1 alerts**, or **Pregame alerts**, listing that level's alerts. **Add alert** there starts a new alert at the level: at its start, or if that already has an alert, 1 minute before its end, then 2, and so on.
 
 In the Blinds list, a bell after a level's description shows that it has a level-specific alert that's on.
 
 ### Instead of the usual alert
 
-At a level with its own alert, the level's alert plays instead of the built-in alert for that moment of every level: a level's own start alert replaces the blinds announcement from **Level start**, and the other levels still announce their blinds. That's because **Level start**, **Ante changed**, **Level near end**, **Break start**, and **Break near end** come with **Don’t play when a level-specific alert plays** on, which skips them in any second where a level-specific alert plays. To hear both, open the built-in and turn the switch off: it then plays first, then the level's alert. Your own alerts in the Alerts list have it off until you turn it on.
+At a level with its own alert, the level's alert plays instead of the built-in alert for that moment of every level: a level's own start alert replaces the blinds announcement from **Level start**, and the other levels still announce their blinds. That's because **Pregame start**, **Pregame near end**, **Level start**, **Ante changed**, **Level near end**, **Break start**, and **Break near end** come with **Don’t play when a level-specific alert plays** on, which skips them in any second where a level-specific alert plays. To hear both, open the built-in and turn the switch off: it then plays first, then the level's alert. Your own alerts in the Alerts list have it off until you turn it on.
 
 - **Only level-specific alerts count.** A knockout in the same second silences nothing.
 - **It works by moment, not by level.** A welcome at Level 1 replaces the blinds announcement there too. To hear both, add the blinds announcement to the welcome alert, which also lets you choose their order, or turn the switch off in **Level start**.
@@ -164,12 +165,14 @@ At a level with its own alert, the level's alert plays instead of the built-in a
 
 Level-specific alerts follow their level. Delete a level, drag it, insert one with **Add before** or **Add after**, or switch a level between blind level and break, and each level-specific alert stays with its level and takes its new name: when level 1 is deleted, **Level 3 start** becomes **Level 2 start**.
 
-A level-specific alert whose level is deleted, or becomes a pregame level, is turned off and keeps its number, so it never plays at the wrong level. If another alert moves onto the same level and moment, the old one is listed below it, turned off, with a number added to its name (**Level 3 start 2**), for you to delete or reuse.
+An alert also stays with a level that changes kind. A break moved in front of the first blind level becomes a pregame level, so **Break 1 start** becomes **Pregame 1 start**, and it changes back if you move the break back.
+
+A level-specific alert whose level is deleted is turned off and keeps its number, so it never plays at the wrong level. If another alert moves onto the same level and moment, the old one is listed below it, turned off, with a number added to its name (**Level 3 start 2**), for you to delete or reuse.
 
 Replacing the whole structure leaves level-specific alerts on their numbers: generating the blinds, importing a structure, or clearing all levels.
 
 :::note
-Older versions of the app play level-specific alerts, but list them with the other alerts and don't move them when levels change. They also ignore **Don’t play when a level-specific alert plays** and play both, and saving the tournament on one can undo a change you made to the switch, so keep every device that runs the tournament up to date.
+Older versions of the app play level-specific alerts, but list them with the other alerts and don't move them when levels change. They also ignore **Don’t play when a level-specific alert plays** and play both, and saving the tournament on one can undo a change you made to the switch. **Pregame start** is called **Tournament starts soon** there, and the built-in plays again each time the timer is paused and restarted in the pregame. So keep every device that runs the tournament up to date.
 :::
 
 ## Actions
@@ -286,5 +289,7 @@ Importing **replaces** the current tournament's entire alert list. If this tourn
 ## Reset to defaults
 
 Once a tournament has customized alerts, a **Reset to defaults** button appears in the app bar. It replaces every alert with the built-in defaults, after a confirmation dialog.
+
+A customized list doesn't pick up built-in alerts added in later versions of the app. If yours has no **Pregame near end**, for example, you don't have to reset the list to get that warning: tap **Add alert**, choose **Pregame near end** as the event, and set **Minutes** to 1.
 
 Individual alerts can be reset the same way: an alert that still carries a built-in name shows its own **Reset to defaults** button in its detail screen once you've changed it.
