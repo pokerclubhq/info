@@ -71,7 +71,7 @@ Eine Warnung trägt ihr Ereignis als Titel: **Beginn des Levels**, **Beginn von 
 Ein paar Dinge dazu:
 
 - **Ein Countdown braucht ein ausreichend langes Level.** Ein Level, das nicht länger ist als die Minuten der Warnung, steckt schon bei seinem Beginn mitten darin, die Warnung kann dort also nicht kommen. Gilt das für jedes Level, in dem sie herunterzählt, steht das in einer Zeile unter dem Feld.
-- **Nahe dem Ende der Vorphase** zählt bis zum Ende jedes Vorphase-Levels herunter, eine Struktur mit zwei Vorphase-Leveln hört sie also zweimal.
+- **Nahe dem Ende der Vorphase** zählt bis zum Ende jedes Vorphasen-Levels herunter, eine Struktur mit zwei Vorphasen-Leveln hört sie also zweimal.
 - **Verbleibende Spieler** wird einmal abgespielt, wenn die Anzahl während des Spiels die Zahl erreicht, auch wenn ein doppelter Knockout sie überspringt. Zu Beginn kommt sie nicht, wenn weniger Spieler eingekauft haben, und sie kommt erneut, wenn ein Re-Entry die Anzahl wieder über die Zahl hebt und sie danach wieder fällt.
 - **Minuten** und **Spieler** werden gespeichert, wenn du das Feld verlässt oder die Eingabetaste drückst.
 
@@ -164,7 +164,7 @@ Auf einem Level mit eigener Warnung kommt die Warnung des Levels statt der einge
 
 Levelspezifische Warnungen folgen ihrem Level. Löschst du ein Level, ziehst es an eine andere Stelle, fügst eins mit **Davor hinzufügen** oder **Danach hinzufügen** ein oder schaltest ein Level zwischen Blind-Level und Pause um, bleibt jede levelspezifische Warnung bei ihrem Level und bekommt ihren neuen Namen: Wird Level 1 gelöscht, wird aus **Beginn von Level 3** dann **Beginn von Level 2**.
 
-Eine levelspezifische Warnung, deren Level gelöscht oder zum Vorphase-Level wird, wird ausgeschaltet und behält ihre Nummer, damit sie nie auf dem falschen Level kommt. Rückt eine andere Warnung auf dasselbe Level und denselben Moment, steht die alte ausgeschaltet darunter, mit einer Nummer hinter ihrem Namen (**Beginn von Level 3 2**), damit du sie löschen oder weiterverwenden kannst.
+Eine levelspezifische Warnung, deren Level gelöscht oder zum Vorphasen-Level wird, wird ausgeschaltet und behält ihre Nummer, damit sie nie auf dem falschen Level kommt. Rückt eine andere Warnung auf dasselbe Level und denselben Moment, steht die alte ausgeschaltet darunter, mit einer Nummer hinter ihrem Namen (**Beginn von Level 3 2**), damit du sie löschen oder weiterverwenden kannst.
 
 Ersetzt du die ganze Struktur, bleiben die levelspezifischen Warnungen bei ihren Nummern: beim Generieren der Blinds, beim Importieren einer Struktur und bei **Alle Level löschen**.
 
