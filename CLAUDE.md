@@ -1,38 +1,36 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Help site for the Poker Club HQ app (Astro + Starlight), published at
+https://pokerclubhq.github.io/info/. The app's code is in `../poker_timer`.
 
-## Project Overview
+`npm run build` must pass before a commit (run `npm ci` first if
+`node_modules` is missing). It doesn't check `#anchor` links, so check those
+yourself when you add or rename a heading.
 
-Documentation site for **Poker Club HQ** — a poker tournament management app. Built with [Astro](https://astro.build/) and the [Starlight](https://starlight.astro.build/) documentation theme. Deployed to GitHub Pages at https://pokerclubhq.github.io/info/.
+## Publishing
 
-## Commands
+**Any push to `main` publishes the site.** Help for an app change waits until
+the release with that change is on every store:
 
-```bash
-npm run dev        # Start dev server at localhost:4321
-npm run build      # Build production site to ./dist/
-npm run preview    # Preview the built site locally
-```
+1. Commit it on local `main`, and say in the message which `poker_timer`
+   commit or PR it needs.
+2. Back it up right away: `git push origin main:next-release`. That publishes
+   nothing. Leave out `-u`, so `git status` keeps showing what's waiting. If
+   the push is rejected, find out why instead of forcing it.
+3. Push `main` only when asked to publish. It publishes every waiting commit,
+   so look at `git log origin/main..main` first.
 
-Deployment is automatic via GitHub Actions on push to `main`.
+## Pages
 
-## Architecture
-
-- **Framework**: Astro v5 with Starlight theme
-- **Content**: MDX files in `src/content/docs/` — each file becomes a page
-- **Images**: Stored in `src/assets/` (organized in subdirectories), imported and rendered with Astro's `<Image>` component
-- **Sidebar**: Defined in `astro.config.mjs` within the Starlight integration config
-- **Site config**: Base path is `/info`, site is `https://pokerclubhq.github.io`
-
-## Content Patterns
-
-Documentation pages use MDX with YAML frontmatter (`title`, `description`). Images are imported as ES modules and used with the Astro Image component:
-
-```mdx
-import { Image } from 'astro:assets';
-import myImage from '../../assets/setup/setup-00001.png';
-
-<Image src={myImage} alt="Description" width="300" />
-```
-
-Starlight components like `:::caution` / `:::note` asides are used for callouts.
+- Every page in `src/content/docs/` has a German twin of the same name in
+  `src/content/docs/de/`. Change both.
+- Name buttons, screens and settings exactly as the app does, in both
+  languages: the German is in `../poker_timer/lib/translations.dart`.
+- Link with the full path: `/info/alerts/#some-heading`, and
+  `/info/de/alerts/#german-heading` in the German pages, whose anchors come
+  from the German headings.
+- A new page also needs a sidebar entry with a German label in
+  `astro.config.mjs`. A renamed page needs a redirect there, since the app and
+  old links point at its address.
+- A page about scripting or layouts also belongs in the `customSets` in
+  `astro.config.mjs`, the text files that AI assistants read.
