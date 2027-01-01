@@ -94,6 +94,7 @@ export default defineConfig({
 					label: 'Running a Tournament',
 					translations: { de: 'Turnier durchführen' },
 					items: [
+						{ label: 'Sign-ups', translations: { de: 'Anmeldungen' }, slug: 'sign-ups' },
 						{ label: 'Timer screen', translations: { de: 'Timer-Bildschirm' }, slug: 'timer' },
 						{ label: 'Foldable phones', translations: { de: 'Faltbare Handys' }, slug: 'foldables' },
 						{ label: 'Hand timer', translations: { de: 'Hand-Timer' }, slug: 'hand-timer' },

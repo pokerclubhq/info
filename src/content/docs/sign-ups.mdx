@@ -1,0 +1,83 @@
+---
+title: Sign-ups
+description: How to share a link that lets players say whether they're coming to your next game, and see the answers in Poker Club HQ.
+---
+
+import { Image } from 'astro:assets';
+import signUps00001 from '../../assets/sign-ups/sign-ups-00001.png';
+import signUps00002 from '../../assets/sign-ups/sign-ups-00002.png';
+import signUps00003 from '../../assets/sign-ups/sign-ups-00003.png';
+
+Find out who's coming before the game. You share one link in your group chat, and players tap **In**, **Maybe** or **Out**. They don't need the app or an account. Once the game starts, the same link shows the timer.
+
+## Turning on sign-ups
+
+1. Open the tournament's **Settings** screen and turn on **Sign-ups**. You need to be signed in, since the answers go through the cloud.
+2. Set the **Date** and **Time** the game starts.
+3. Enter the number of **Seats**, or leave it empty for no limit. Once the seats are taken, players go on the waitlist, and they move up when someone drops out.
+4. Add a **Message to players** if you like, such as the buy-in or where to park.
+5. Turn off **Players see who's coming** if players should see only how many are coming, not their names.
+6. Tap **Share** and pick your group chat. In a browser that can't share, the message is copied instead, ready to paste.
+
+<Image src={signUps00001} alt="The sign-up settings of a tournament: date, time, seats, a message to players, and the Share button" width={320} />
+
+The next time you turn on sign-ups, they start with the seats, message and time of your last game.
+
+:::note
+A tournament that tracks players **By name** can't have more seats than the number of players [your plan](/info/purchases/#the-plans) allows. With **Count only**, there is no limit.
+:::
+
+## What players see
+
+The link opens a page with the date, your message, and who's coming. It opens in the app for players who have it, and in the browser for everyone else.
+
+<Image src={signUps00002} alt="The page players answer on, with the date, the host's message, the buttons In, Maybe and Out, and who is coming" width={320} />
+
+- The first time, they type their name. After that, their phone is remembered for your other games too.
+- They can add a short note, such as "30 minutes late".
+- They can change their answer until the game starts.
+
+A player who answered in the browser and gets the app later can tap **I already answered in my browser** there, so that you don't have to check them again.
+
+## Checking new players
+
+When someone answers on a phone that's new to your games, the **Players** screen shows a button such as **2 new players to check**. Their seat is held while they wait for you, but the other players don't see their name yet.
+
+<Image src={signUps00003} alt="The New players sheet, with a suggested player for each answer and the buttons Decline and Approve" width={320} />
+
+1. Tap the button. The app suggests who each person is, from your [Player Directory](/info/player-directory/).
+2. If it's someone else, tap the name and choose the right player, or add a new one.
+3. Tap **Approve**, or **Approve all** when everyone is right. They're added to the tournament, and you won't be asked about that phone again. **Decline** turns someone down.
+
+Players who are signed in to the app with the email address you have on file for them are approved without asking you.
+
+If you approved someone as the wrong player, tap that player and choose **Wrong person?**. That removes the answer and forgets the phone, and they can answer again as a new player.
+
+## Seeing the answers
+
+Your list of tournaments shows how many are coming, and how many you still have to check: **12 in · 2 to check**. The app doesn't notify you of new answers, so that's the place to look.
+
+The **Players** screen shows each player's answer and note under **Not bought in**, with those who are coming first. On the night, buy them in as usual.
+
+If someone tells you their answer in person or in a text, tap the player and choose **Change answer**. When the game is full and you choose **In**, you decide where the seat comes from: add a seat, or move the last player who got in to the waitlist.
+
+If the tournament is set to [**Count only**](/info/players/#player-management-count-only-or-by-name), the Players screen gets a list that's just for sign-ups, below the counters. It doesn't change your player count.
+
+:::note
+Only the tournament's owner sees the answers and checks new players. [Directors](/info/roles/) can't yet.
+:::
+
+## The next game
+
+Sign-ups close at the start time, or when you start the timer, if that's earlier.
+
+If you [run every game in one tournament](/info/faq/#how-do-i-run-the-same-game-every-week), set the **Date** of the next game. If the last game is still there, the app asks you to reset the tournament first. Then the sign-ups start over with no answers, and the link in your group chat still works. Moving a game that hasn't started yet keeps its answers.
+
+If you create a new tournament for each game instead, turn on **Copy the players too** when you [copy the settings](/info/setup/#creating-a-tournament) of the last one, so you can also see who hasn't answered. A new tournament has a new link.
+
+## If something doesn't work
+
+- **A player sees the timer instead of the sign-up page.** The game may have started, going by the date and time you set. If it hasn't, their app needs an update.
+- **The link is invalid.** It's the same link as the tournament's [QR code](/info/qr-sharing/), so it stops working if you delete the QR code. Tap **Share** again for a new one.
+- **A player you already approved is new again.** They're using another phone or browser, or they cleared their browser's data. Approve them as the same player, and both phones count as one.
+- **The sign-ups are gone.** Moving a tournament to the trash deletes its sign-ups, and restoring it doesn't bring them back.
